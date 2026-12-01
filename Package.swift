@@ -1,0 +1,98 @@
+// swift-tools-version: 6.4
+
+import PackageDescription
+
+let package = Package(
+    name: "ietf-rfc-4287",
+    platforms: [
+        .macOS(.v27),
+        .iOS(.v27),
+        .tvOS(.v27),
+        .watchOS(.v27),
+        .visionOS(.v27),
+    ],
+    products: [
+        .library(
+            name: "RFC 4287",
+            targets: ["RFC 4287"]
+        ),
+        .library(
+            name: "RFC 4287 XML",
+            targets: ["RFC 4287 XML"]
+        ),
+    ],
+    traits: [
+        .trait(name: "XML", description: "RFC 4287 XML: a feed as a W3C XML element")
+    ],
+    dependencies: [
+        .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-2822", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-3339", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-3987", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
+        .package(url: "https://github.com/rule-codes/binary", branch: "main", traits: ["Serializer"]),
+        .package(url: "https://github.com/rule-codes/w3c-xml", branch: "main"),
+    ],
+    targets: [
+        .target(
+            name: "RFC 4287",
+            dependencies: [
+                .product(name: "IETF RFC", package: "ietf-rfc"),
+                .product(name: "RFC 2822", package: "ietf-rfc-2822"),
+                .product(name: "RFC 3339", package: "ietf-rfc-3339"),
+                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "RFC 4648", package: "ietf-rfc-4648"),
+                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+            ]
+        ),
+        .target(
+            name: "RFC 4287 XML",
+            dependencies: [
+                .target(name: "RFC 4287"),
+                .product(name: "W3C XML", package: "w3c-xml"),
+                .product(name: "RFC 2822", package: "ietf-rfc-2822"),
+                .product(name: "RFC 3339", package: "ietf-rfc-3339"),
+                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+            ]
+        ),
+        .testTarget(
+            name: "RFC 4287 XML Tests",
+            dependencies: [
+                .target(name: "RFC 4287"),
+                .target(name: "RFC 4287 XML"),
+                .product(name: "W3C XML", package: "w3c-xml"),
+                .product(name: "RFC 3339", package: "ietf-rfc-3339"),
+                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+            ]
+        ),
+        .testTarget(
+            name: "RFC 4287 Tests",
+            dependencies: [
+                .target(name: "RFC 4287"),
+                .product(name: "Binary", package: "binary"),
+                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+            ]
+        ),
+    ],
+    swiftLanguageModes: [.v6]
+)
+
+for target in package.targets where ![.system, .binary, .plugin, .macro].contains(target.type) {
+    target.swiftSettings =
+        (target.swiftSettings ?? []) + [
+            .strictMemorySafety(),
+            .enableUpcomingFeature("ExistentialAny"),
+            .enableUpcomingFeature("InternalImportsByDefault"),
+            .enableUpcomingFeature("MemberImportVisibility"),
+            .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+            .enableUpcomingFeature("InferIsolatedConformances"),
+            .enableExperimentalFeature("Lifetimes"),
+            .treatAllWarnings(as: .error),
+        ]
+}
