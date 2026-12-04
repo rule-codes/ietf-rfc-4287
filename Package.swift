@@ -26,6 +26,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
+        .package(url: "https://github.com/rule-codes/calendar", branch: "main", traits: ["Gregorian"]),
         .package(url: "https://github.com/rule-codes/ietf-rfc-2822", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3339", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3987", branch: "main"),
@@ -63,6 +64,7 @@ let package = Package(
         .testTarget(
             name: "RFC 4287 XML Tests",
             dependencies: [
+                .product(name: "Calendar Gregorian", package: "calendar"),
                 .target(name: "RFC 4287"),
                 .target(name: "RFC 4287 XML"),
                 .product(name: "W3C XML", package: "w3c-xml"),
@@ -73,6 +75,7 @@ let package = Package(
         .testTarget(
             name: "RFC 4287 Tests",
             dependencies: [
+                .product(name: "Calendar Gregorian", package: "calendar"),
                 .target(name: "RFC 4287"),
                 .product(name: "Binary", package: "binary"),
                 .product(name: "RFC 5646", package: "ietf-rfc-5646"),

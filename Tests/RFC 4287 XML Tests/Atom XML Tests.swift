@@ -1,4 +1,5 @@
 #if XML
+    import Calendar_Gregorian
     import RFC_4287
     import RFC_4287_XML
     import Testing
@@ -6,7 +7,7 @@
 
     @Suite struct `An Atom feed written as XML` {
         func updated() throws -> IETF.RFC.`3339`.DateTime {
-            IETF.RFC.`3339`.DateTime(time: try Gregorian.DateTime(year: 2026, month: 11, day: 5, hour: 0, minute: 0, second: 0), offset: .utc)
+            IETF.RFC.`3339`.DateTime(time: try Calendar.Gregorian.DateTime(year: 2026, month: 11, day: 5, hour: 0, minute: 0, second: 0), offset: .utc)
         }
 
         func feed(summary: IETF.RFC.`4287`.Summary? = nil) throws -> IETF.RFC.`4287`.Feed {
