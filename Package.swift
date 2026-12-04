@@ -13,16 +13,16 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "RFC 4287",
-            targets: ["RFC 4287"]
+            name: "IETF RFC 4287",
+            targets: ["IETF RFC 4287"]
         ),
         .library(
-            name: "RFC 4287 XML",
-            targets: ["RFC 4287 XML"]
+            name: "IETF RFC 4287 XML",
+            targets: ["IETF RFC 4287 XML"]
         ),
     ],
     traits: [
-        .trait(name: "XML", description: "RFC 4287 XML: a feed as a W3C XML element")
+        .trait(name: "XML", description: "IETF RFC 4287 XML: a feed as a W3C XML element")
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
@@ -38,7 +38,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RFC 4287",
+            name: "IETF RFC 4287",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "RFC 2822", package: "ietf-rfc-2822"),
@@ -50,9 +50,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "RFC 4287 XML",
+            name: "IETF RFC 4287 XML",
             dependencies: [
-                .target(name: "RFC 4287"),
+                .target(name: "IETF RFC 4287"),
                 .product(name: "W3C XML", package: "w3c-xml"),
                 .product(name: "RFC 2822", package: "ietf-rfc-2822"),
                 .product(name: "RFC 3339", package: "ietf-rfc-3339"),
@@ -62,21 +62,21 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RFC 4287 XML Tests",
+            name: "IETF RFC 4287 XML Tests",
             dependencies: [
                 .product(name: "Calendar Gregorian", package: "calendar"),
-                .target(name: "RFC 4287"),
-                .target(name: "RFC 4287 XML"),
+                .target(name: "IETF RFC 4287"),
+                .target(name: "IETF RFC 4287 XML"),
                 .product(name: "W3C XML", package: "w3c-xml"),
                 .product(name: "RFC 3339", package: "ietf-rfc-3339"),
                 .product(name: "RFC 3987", package: "ietf-rfc-3987"),
             ]
         ),
         .testTarget(
-            name: "RFC 4287 Tests",
+            name: "IETF RFC 4287 Tests",
             dependencies: [
                 .product(name: "Calendar Gregorian", package: "calendar"),
-                .target(name: "RFC 4287"),
+                .target(name: "IETF RFC 4287"),
                 .product(name: "Binary", package: "binary"),
                 .product(name: "RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "RFC 9110", package: "ietf-rfc-9110"),

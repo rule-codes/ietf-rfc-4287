@@ -2,7 +2,7 @@ import Foundation
 import RFC_2822
 import Testing
 
-@testable import RFC_4287
+@testable import IETF_RFC_4287
 
 enum `Person Validation Tests` {}
 

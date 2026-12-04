@@ -2,7 +2,7 @@
     import RFC_2822
     import RFC_3339
     import RFC_3987
-    public import RFC_4287
+    public import IETF_RFC_4287
     import RFC_5646
     import RFC_9110
     public import W3C_XML

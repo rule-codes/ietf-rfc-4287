@@ -1,7 +1,7 @@
 #if XML
     import Calendar_Gregorian
-    import RFC_4287
-    import RFC_4287_XML
+    import IETF_RFC_4287
+    import IETF_RFC_4287_XML
     import Testing
     import W3C_XML
 
