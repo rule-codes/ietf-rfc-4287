@@ -4,8 +4,6 @@
     import Testing
     import W3C_XML
 
-    @testable import RFC_4287
-
     @Suite struct `An Atom feed written as XML` {
         func updated() throws -> IETF.RFC.`3339`.DateTime {
             IETF.RFC.`3339`.DateTime(time: try Gregorian.DateTime(year: 2026, month: 11, day: 5, hour: 0, minute: 0, second: 0), offset: .utc)
