@@ -16,11 +16,12 @@ extension IETF.RFC.`4287`.Person: Codable {
         do {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             name = try container.decode(String.self, forKey: .name)
-            if let uriString = try container.decodeIfPresent(String.self, forKey: .uri) {
-                uri = try IETF.RFC.`3987`.IRI(uriString)
-            } else {
-                uri = nil
-            }
+            uri =
+                if let uriString = try container.decodeIfPresent(String.self, forKey: .uri) {
+                    try IETF.RFC.`3987`.IRI(uriString)
+                } else {
+                    nil
+                }
 
             if let emailString = try container.decodeIfPresent(String.self, forKey: .email) {
                 do throws(IETF.RFC.`2822`.AddrSpec.Error) {
@@ -36,11 +37,12 @@ extension IETF.RFC.`4287`.Person: Codable {
                 email = nil
             }
 
-            if let baseString = try container.decodeIfPresent(String.self, forKey: .base) {
-                base = try IETF.RFC.`3987`.IRI(baseString)
-            } else {
-                base = nil
-            }
+            base =
+                if let baseString = try container.decodeIfPresent(String.self, forKey: .base) {
+                    try IETF.RFC.`3987`.IRI(baseString)
+                } else {
+                    nil
+                }
             lang = try container.decodeIfPresent(IETF.RFC.`5646`.Tag.self, forKey: .lang)
         } catch let error as DecodingError {
             throw error

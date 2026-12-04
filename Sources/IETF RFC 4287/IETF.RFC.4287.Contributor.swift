@@ -19,6 +19,25 @@ extension IETF.RFC.`4287`.Contributor {
     public init(
         name: String,
 
+        uri: IETF.RFC.`3987`.IRI? = nil,
+        email: IETF.RFC.`2822`.AddrSpec? = nil,
+
+        base: IETF.RFC.`3987`.IRI? = nil,
+        lang: IETF.RFC.`5646`.Tag? = nil
+    ) {
+        self.person = .init(
+            name: name,
+            uri: uri,
+            email: email,
+            base: base,
+            lang: lang
+        )
+    }
+
+    @available(*, deprecated, message: "pass an IETF.RFC.`3987`.IRI; write .iri after any other IRI.Representable")
+    public init(
+        name: String,
+
         uri: (any IETF.RFC.`3987`.IRI.Representable)? = nil,
         email: IETF.RFC.`2822`.AddrSpec? = nil,
 

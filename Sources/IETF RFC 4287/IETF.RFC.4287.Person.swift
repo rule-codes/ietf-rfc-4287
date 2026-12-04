@@ -34,6 +34,7 @@ extension IETF.RFC.`4287` {
 
 extension IETF.RFC.`4287`.Person {
 
+    @available(*, deprecated, message: "pass an IETF.RFC.`3987`.IRI; write .iri after any other IRI.Representable")
     public init(
         name: String,
 

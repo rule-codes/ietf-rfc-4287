@@ -1,4 +1,4 @@
-#if XML
+#if W3CXML
     import RFC_2822
     import RFC_3339
     import RFC_3987
