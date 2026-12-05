@@ -1,6 +1,6 @@
-public import RFC_2822
-import RFC_3987
-public import RFC_5646
+public import IETF_RFC_2822
+import IETF_RFC_3987
+public import IETF_RFC_5646
 
 extension IETF.RFC.`4287` {
 

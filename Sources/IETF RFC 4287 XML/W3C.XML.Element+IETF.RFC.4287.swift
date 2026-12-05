@@ -1,10 +1,10 @@
 #if W3CXML
-    import RFC_2822
-    import RFC_3339
-    import RFC_3987
+    import IETF_RFC_2822
+    import IETF_RFC_3339
+    import IETF_RFC_3987
     public import IETF_RFC_4287
-    import RFC_5646
-    import RFC_9110
+    import IETF_RFC_5646
+    import IETF_RFC_9110
     public import W3C_XML
 
     extension W3C.XML.Document {

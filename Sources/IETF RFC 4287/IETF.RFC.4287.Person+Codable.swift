@@ -1,6 +1,6 @@
-import RFC_2822
-import RFC_3987
-import RFC_5646
+import IETF_RFC_2822
+import IETF_RFC_3987
+import IETF_RFC_5646
 
 extension IETF.RFC.`4287`.Person: Codable {
     enum CodingKeys: String, CodingKey {

@@ -1,6 +1,6 @@
 public import Cardinal
-import RFC_3987
-public import RFC_5646
+import IETF_RFC_3987
+public import IETF_RFC_5646
 
 extension IETF.RFC.`4287` {
 

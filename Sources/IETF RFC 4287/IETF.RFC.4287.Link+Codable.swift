@@ -1,6 +1,6 @@
 import Cardinal
-import RFC_3987
-import RFC_5646
+import IETF_RFC_3987
+import IETF_RFC_5646
 
 extension IETF.RFC.`4287`.Link: Codable {
     enum CodingKeys: String, CodingKey {

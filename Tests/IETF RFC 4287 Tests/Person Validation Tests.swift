@@ -1,5 +1,5 @@
 import Foundation
-import RFC_2822
+import IETF_RFC_2822
 import Testing
 
 @testable import IETF_RFC_4287

@@ -1,4 +1,4 @@
-public import RFC_5646
+public import IETF_RFC_5646
 
 extension IETF.RFC.`4287` {
 

@@ -43,12 +43,12 @@ let package = Package(
             dependencies: [
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "IETF RFC", package: "ietf-rfc"),
-                .product(name: "RFC 2822", package: "ietf-rfc-2822"),
-                .product(name: "RFC 3339", package: "ietf-rfc-3339"),
-                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "IETF RFC 2822", package: "ietf-rfc-2822"),
+                .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
+                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
-                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
-                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
         .target(
@@ -56,11 +56,11 @@ let package = Package(
             dependencies: [
                 .target(name: "IETF RFC 4287"),
                 .product(name: "W3C XML", package: "w3c-xml"),
-                .product(name: "RFC 2822", package: "ietf-rfc-2822"),
-                .product(name: "RFC 3339", package: "ietf-rfc-3339"),
-                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
-                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
-                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IETF RFC 2822", package: "ietf-rfc-2822"),
+                .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
+                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
         .testTarget(
@@ -70,8 +70,8 @@ let package = Package(
                 .target(name: "IETF RFC 4287"),
                 .target(name: "IETF RFC 4287 XML"),
                 .product(name: "W3C XML", package: "w3c-xml"),
-                .product(name: "RFC 3339", package: "ietf-rfc-3339"),
-                .product(name: "RFC 3987", package: "ietf-rfc-3987"),
+                .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
+                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
             ]
         ),
         .testTarget(
@@ -80,8 +80,8 @@ let package = Package(
                 .product(name: "Calendar Gregorian", package: "calendar"),
                 .target(name: "IETF RFC 4287"),
                 .product(name: "Binary", package: "binary"),
-                .product(name: "RFC 5646", package: "ietf-rfc-5646"),
-                .product(name: "RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]
         ),
     ],
