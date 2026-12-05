@@ -1,8 +1,8 @@
-import Calendar_Gregorian
 import Binary
+import Calendar_Gregorian
 import Testing
 
-@testable import RFC_4287
+@testable import IETF_RFC_4287
 
 enum `Date Formatting Tests` {}
 

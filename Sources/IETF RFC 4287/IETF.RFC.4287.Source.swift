@@ -65,6 +65,7 @@ extension IETF.RFC.`4287` {
             self.lang = lang
         }
 
+        @available(*, deprecated, message: "pass an IETF.RFC.`3987`.IRI; write .iri after any other IRI.Representable")
         public init(
             authors: [Author] = [],
             categories: [Category] = [],

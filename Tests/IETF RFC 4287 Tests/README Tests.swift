@@ -2,7 +2,7 @@ import Calendar_Gregorian
 import Foundation
 import Testing
 
-@testable import RFC_4287
+@testable import IETF_RFC_4287
 
 private func currentDateTime() throws(Calendar::Calendar.Gregorian.DateTime.Error) -> IETF.RFC.`3339`.DateTime {
     let time = try Calendar::Calendar.Gregorian.DateTime(year: 2024, month: 11, day: 27, hour: 12, minute: 0, second: 0)

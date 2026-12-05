@@ -1,9 +1,10 @@
+public import Cardinal
 import RFC_3987
 public import RFC_5646
 
 extension IETF.RFC.`4287` {
 
-    public struct Link: Hashable, Sendable, Codable {
+    public struct Link: Hashable, Sendable {
 
         public let href: IETF.RFC.`3987`.IRI
 
@@ -15,7 +16,7 @@ extension IETF.RFC.`4287` {
 
         public let title: String?
 
-        public let length: Int?
+        public let length: Cardinal?
 
         public let base: IETF.RFC.`3987`.IRI?
 
@@ -27,7 +28,7 @@ extension IETF.RFC.`4287` {
             type: String? = nil,
             hreflang: String? = nil,
             title: String? = nil,
-            length: Int? = nil,
+            length: Cardinal? = nil,
             base: IETF.RFC.`3987`.IRI? = nil,
             lang: IETF.RFC.`5646`.Tag? = nil
         ) {
@@ -47,9 +48,8 @@ extension IETF.RFC.`4287` {
             type: String? = nil,
             hreflang: String? = nil,
             title: String? = nil,
-            length: Int? = nil,
-
-            base: (any IETF.RFC.`3987`.IRI.Representable)? = nil,
+            length: Cardinal? = nil,
+            base: IETF.RFC.`3987`.IRI? = nil,
             lang: IETF.RFC.`5646`.Tag? = nil
         ) {
             self.init(
@@ -59,10 +59,36 @@ extension IETF.RFC.`4287` {
                 hreflang: hreflang,
                 title: title,
                 length: length,
-                base: base?.iri,
+                base: base,
                 lang: lang
             )
         }
+    }
+}
+
+extension IETF.RFC.`4287`.Link {
+
+    @available(*, deprecated, message: "pass an IETF.RFC.`3987`.IRI; write .iri after any other IRI.Representable")
+    public init(
+        href: some IETF.RFC.`3987`.IRI.Representable,
+        rel: Relation? = nil,
+        type: String? = nil,
+        hreflang: String? = nil,
+        title: String? = nil,
+        length: Cardinal? = nil,
+        base: (any IETF.RFC.`3987`.IRI.Representable)? = nil,
+        lang: IETF.RFC.`5646`.Tag? = nil
+    ) {
+        self.init(
+            href: href.iri,
+            rel: rel,
+            type: type,
+            hreflang: hreflang,
+            title: title,
+            length: length,
+            base: base?.iri,
+            lang: lang
+        )
     }
 }
 

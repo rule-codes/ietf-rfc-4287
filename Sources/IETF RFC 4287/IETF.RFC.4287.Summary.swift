@@ -14,6 +14,17 @@ extension IETF.RFC.`4287` {
             _ value: String,
             type: Text.ContentType = .text,
 
+            base: IETF.RFC.`3987`.IRI? = nil,
+            lang: IETF.RFC.`5646`.Tag? = nil
+        ) {
+            self.text = Text(value, type: type, base: base, lang: lang)
+        }
+
+        @available(*, deprecated, message: "pass an IETF.RFC.`3987`.IRI; write .iri after any other IRI.Representable")
+        public init(
+            _ value: String,
+            type: Text.ContentType = .text,
+
             base: (any IETF.RFC.`3987`.IRI.Representable)? = nil,
             lang: IETF.RFC.`5646`.Tag? = nil
         ) {

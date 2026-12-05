@@ -1,6 +1,6 @@
 import Testing
 
-@testable import RFC_4287
+@testable import IETF_RFC_4287
 
 enum `Ergonomics Tests` {}
 

@@ -92,6 +92,46 @@ extension IETF.RFC.`4287`.Feed {
         contributors: [IETF.RFC.`4287`.Contributor] = [],
         generator: IETF.RFC.`4287`.Generator? = nil,
 
+        icon: IETF.RFC.`3987`.IRI? = nil,
+
+        logo: IETF.RFC.`3987`.IRI? = nil,
+        rights: IETF.RFC.`4287`.Rights? = nil,
+        subtitle: IETF.RFC.`4287`.Subtitle? = nil,
+
+        base: IETF.RFC.`3987`.IRI? = nil,
+        lang: IETF.RFC.`5646`.Tag? = nil
+    ) throws(Error) {
+        try self.init(
+            id: id.iri,
+            title: title,
+            updated: updated,
+            authors: authors,
+            entries: entries,
+            links: links,
+            categories: categories,
+            contributors: contributors,
+            generator: generator,
+            icon: icon,
+            logo: logo,
+            rights: rights,
+            subtitle: subtitle,
+            base: base,
+            lang: lang
+        )
+    }
+
+    @available(*, deprecated, message: "pass an IETF.RFC.`3987`.IRI; write .iri after any other IRI.Representable")
+    public init?(
+        id: some IETF.RFC.`3987`.IRI.Representable,
+        title: IETF.RFC.`4287`.Title,
+        updated: IETF.RFC.`3339`.DateTime,
+        authors: [IETF.RFC.`4287`.Author] = [],
+        entries: [IETF.RFC.`4287`.Entry] = [],
+        links: [IETF.RFC.`4287`.Link] = [],
+        categories: [IETF.RFC.`4287`.Category] = [],
+        contributors: [IETF.RFC.`4287`.Contributor] = [],
+        generator: IETF.RFC.`4287`.Generator? = nil,
+
         icon: (any IETF.RFC.`3987`.IRI.Representable)? = nil,
 
         logo: (any IETF.RFC.`3987`.IRI.Representable)? = nil,

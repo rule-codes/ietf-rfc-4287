@@ -1,7 +1,7 @@
 import RFC_9110
 import Testing
 
-@testable import RFC_4287
+@testable import IETF_RFC_4287
 
 enum `Content Media Type Case Tests` {}
 
