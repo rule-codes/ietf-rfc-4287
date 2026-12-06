@@ -4,8 +4,8 @@ import Testing
 
 @testable import IETF_RFC_4287
 
-private func currentDateTime() throws(Calendar_Gregorian.Calendar.Gregorian.Moment.Error) -> IETF.RFC.`3339`.DateTime {
-    let time = try Calendar_Gregorian.Calendar.Gregorian.Moment(year: 2024, month: 11, day: 27, hour: 12, minute: 0, second: 0)
+private func currentDateTime() throws(Calendar_Gregorian::Calendar.Gregorian.Moment.Error) -> IETF.RFC.`3339`.DateTime {
+    let time = try Calendar_Gregorian::Calendar.Gregorian.Moment(year: 2024, month: 11, day: 27, hour: 12, minute: 0, second: 0)
     return IETF.RFC.`3339`.DateTime(time: time, offset: .utc)
 }
 
