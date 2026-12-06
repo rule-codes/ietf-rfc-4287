@@ -10,8 +10,3 @@ extension IETF.RFC.`4287`.Content {
         case media(IETF.RFC.`9110`.MediaType)
     }
 }
-
-extension IETF.RFC.`4287`.Content {
-    @available(*, deprecated, renamed: "Kind")
-    public typealias ContentType = Kind
-}
