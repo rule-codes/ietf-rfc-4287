@@ -3,7 +3,7 @@ public import IETF_RFC_5646
 
 extension IETF.RFC.`4287` {
 
-    public struct Feed: Hashable, Sendable, Codable {
+    @frozen public struct Feed: Hashable, Sendable, Codable {
 
         public let authors: [Author]
 

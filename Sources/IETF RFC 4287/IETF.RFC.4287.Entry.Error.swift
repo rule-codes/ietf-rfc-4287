@@ -1,5 +1,5 @@
 extension IETF.RFC.`4287`.Entry {
-    public enum Error: Swift::Error {
+    @frozen public enum Error: Swift::Error {
         case blank
     }
 }

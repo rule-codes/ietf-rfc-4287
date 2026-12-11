@@ -3,7 +3,7 @@ public import IETF_RFC_5646
 
 extension IETF.RFC.`4287` {
 
-    public struct Generator: Hashable, Sendable, Codable {
+    @frozen public struct Generator: Hashable, Sendable, Codable {
 
         public let value: String
 

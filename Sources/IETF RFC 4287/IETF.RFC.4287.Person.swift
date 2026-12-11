@@ -4,7 +4,7 @@ public import IETF_RFC_5646
 
 extension IETF.RFC.`4287` {
 
-    public struct Person: Hashable, Sendable {
+    @frozen public struct Person: Hashable, Sendable {
 
         public let name: String
 

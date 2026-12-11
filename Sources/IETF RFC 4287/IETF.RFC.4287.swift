@@ -4,5 +4,5 @@ import IETF_RFC_3987
 import IETF_RFC_4648
 
 extension IETF.RFC {
-    public enum `4287` {}
+    @frozen public enum `4287` {}
 }

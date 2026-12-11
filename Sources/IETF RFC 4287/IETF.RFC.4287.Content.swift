@@ -3,7 +3,7 @@ public import IETF_RFC_5646
 public import IETF_RFC_9110
 
 extension IETF.RFC.`4287` {
-    public struct Content: Hashable, Sendable, Codable {
+    @frozen public struct Content: Hashable, Sendable, Codable {
         public let type: Kind
 
         public let value: String?

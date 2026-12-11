@@ -4,7 +4,7 @@ public import IETF_RFC_5646
 
 extension IETF.RFC.`4287` {
 
-    public struct Link: Hashable, Sendable {
+    @frozen public struct Link: Hashable, Sendable {
 
         public let href: IETF.RFC.`3987`.IRI
 

@@ -2,7 +2,7 @@ public import IETF_RFC_5646
 
 extension IETF.RFC.`4287` {
 
-    public struct Rights: Hashable, Sendable, Codable {
+    @frozen public struct Rights: Hashable, Sendable, Codable {
 
         public let text: Text
 

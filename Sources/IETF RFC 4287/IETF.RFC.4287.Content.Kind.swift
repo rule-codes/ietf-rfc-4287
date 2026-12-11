@@ -3,7 +3,7 @@ import IETF_RFC_5646
 public import IETF_RFC_9110
 
 extension IETF.RFC.`4287`.Content {
-    public enum Kind: Hashable, Sendable, Codable {
+    @frozen public enum Kind: Hashable, Sendable, Codable {
         case text
         case html
         case xhtml

@@ -2,7 +2,7 @@ import IETF_RFC_3987
 
 extension IETF.RFC.`4287`.Link {
 
-    public struct Relation: Hashable, Sendable, ExpressibleByStringLiteral {
+    @frozen public struct Relation: Hashable, Sendable, ExpressibleByStringLiteral {
 
         public let value: String
 
