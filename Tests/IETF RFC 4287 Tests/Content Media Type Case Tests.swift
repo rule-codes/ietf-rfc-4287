@@ -19,5 +19,11 @@ extension `Content Media Type Case Tests` {
             let content = IETF.RFC.`4287`.Content(value: "x", type: .media(try #require(IETF.RFC.`9110`.MediaType(parsing: mediaType))))
             #expect(content.requiresBase64Encoding)
         }
+
+        @Test
+        func `a type value without a slash is text`() {
+            #expect(IETF.RFC.`4287`.Content.Kind(stringValue: "a").stringValue == "text")
+            #expect(IETF.RFC.`4287`.Content.Kind(stringValue: "image/png").stringValue == "image/png")
+        }
     }
 }

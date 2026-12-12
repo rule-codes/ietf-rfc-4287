@@ -108,16 +108,19 @@ extension IETF.RFC.`4287` {
     }
 }
 
-extension IETF.RFC.`4287`.Content {
-}
-
 extension IETF.RFC.`4287`.Content.Kind {
     public init(stringValue: String) {
         switch stringValue {
         case "text": self = .text
         case "html": self = .html
         case "xhtml": self = .xhtml
-        default: self = IETF.RFC.`9110`.MediaType(parsing: stringValue).map(Self.media) ?? .text
+
+        default:
+            guard stringValue.utf8.contains(0x2F) else {
+                self = .text
+                return
+            }
+            self = IETF.RFC.`9110`.MediaType(parsing: stringValue).map(Self.media) ?? .text
         }
     }
 
