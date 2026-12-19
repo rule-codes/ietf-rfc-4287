@@ -120,7 +120,7 @@ extension IETF.RFC.`4287`.Content.Kind {
                 self = .text
                 return
             }
-            self = IETF.RFC.`9110`.MediaType(parsing: stringValue).map(Self.media) ?? .text
+            self = (try? IETF.RFC.`9110`.MediaType(stringValue)).map(Self.media) ?? .text
         }
     }
 
@@ -149,7 +149,7 @@ extension IETF.RFC.`4287`.Content.Kind {
         case .text: return "text"
         case .html: return "html"
         case .xhtml: return "xhtml"
-        case .media(let type): return type.value
+        case .media(let type): return type.description
         }
     }
 
@@ -178,11 +178,11 @@ extension IETF.RFC.`4287`.Content {
             return false
         }
 
-        if mediaType.subtype == "xml" || mediaType.subtype.hasSuffix("+xml") {
+        if mediaType.subtype.description == "xml" || mediaType.suffix?.description == "xml" {
             return false
         }
 
-        if mediaType.type == "text" {
+        if mediaType.type == .text {
             return false
         }
 
