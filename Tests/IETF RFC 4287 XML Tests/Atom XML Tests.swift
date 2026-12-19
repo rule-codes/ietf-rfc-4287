@@ -37,7 +37,7 @@
                 @Test func `the root is an Atom feed carrying its id, title and updated time`() throws {
                     let root = try parsed(try feed())
                     #expect(root.name.local == "feed")
-                    #expect(root.namespaces.map(\.uri).contains("http://www.w3.org/2005/Atom"))
+                    #expect(root.namespaces.map(\.uri?.value).contains("http://www.w3.org/2005/Atom"))
                     let children = Dictionary(root.children.map { ($0.name.local, $0.textContent) }, uniquingKeysWith: { first, _ in first })
                     #expect(children["id"] == "https://feed.rule.law/nl")
                     #expect(children["title"] == "Wetten & regels")
@@ -59,7 +59,7 @@
                     let written = try #require(entry.children.first { $0.name.local == "summary" })
                     let division = try #require(written.children.first)
                     #expect(division.name.local == "div")
-                    #expect(division.namespaces.map(\.uri) == ["http://www.w3.org/1999/xhtml"])
+                    #expect(division.namespaces.map(\.uri?.value) == ["http://www.w3.org/1999/xhtml"])
                     #expect(division.children.map(\.name.local) == ["p"])
                 }
             }
