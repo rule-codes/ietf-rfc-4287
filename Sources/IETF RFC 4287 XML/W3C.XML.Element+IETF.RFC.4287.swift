@@ -5,6 +5,7 @@
     public import IETF_RFC_4287
     import IETF_RFC_5646
     import IETF_RFC_9110
+    import Version
     public import W3C_XML
 
     extension W3C.XML.Document {
@@ -131,7 +132,7 @@
         public init(_ generator: IETF.RFC.`4287`.Generator) {
             var attributes = [
                 generator.uri.map { W3C.XML.Attribute(name: "uri", value: $0.description) },
-                generator.version.map { W3C.XML.Attribute(name: "version", value: $0) },
+                generator.version.map { W3C.XML.Attribute(name: "version", value: $0.value) },
             ].compactMap(\.self)
             attributes += W3C.XML.Attribute.common(base: generator.base, lang: generator.lang)
             self.init(name: "generator", attributes: attributes, content: [.text(generator.value)])

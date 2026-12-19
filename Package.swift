@@ -34,6 +34,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
+        .package(url: "https://github.com/rule-codes/version", branch: "main"),
         .package(url: "https://github.com/rule-codes/binary", branch: "main", traits: ["Serializer"]),
         .package(url: "https://github.com/rule-codes/w3c-xml", branch: "main"),
     ],
@@ -49,18 +50,20 @@ let package = Package(
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "Version", package: "version"),
             ]
         ),
         .target(
             name: "IETF RFC 4287 XML",
             dependencies: [
                 .target(name: "IETF RFC 4287"),
-                .product(name: "W3C XML", package: "w3c-xml"),
-                .product(name: "IETF RFC 2822", package: "ietf-rfc-2822"),
-                .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
-                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
-                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
-                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "W3C XML", package: "w3c-xml", condition: .when(traits: ["W3CXML"])),
+                .product(name: "IETF RFC 2822", package: "ietf-rfc-2822", condition: .when(traits: ["W3CXML"])),
+                .product(name: "IETF RFC 3339", package: "ietf-rfc-3339", condition: .when(traits: ["W3CXML"])),
+                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987", condition: .when(traits: ["W3CXML"])),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646", condition: .when(traits: ["W3CXML"])),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["W3CXML"])),
+                .product(name: "Version", package: "version", condition: .when(traits: ["W3CXML"])),
             ]
         ),
         .testTarget(

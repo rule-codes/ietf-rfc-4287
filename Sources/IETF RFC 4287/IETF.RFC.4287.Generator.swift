@@ -1,5 +1,6 @@
 import IETF_RFC_3987
 public import IETF_RFC_5646
+public import Version
 
 extension IETF.RFC.`4287` {
 
@@ -9,9 +10,7 @@ extension IETF.RFC.`4287` {
 
         public let uri: IETF.RFC.`3987`.IRI?
 
-        // swift-linter:disable:next raw concept
-        // REASON: RFC 4287 leaves the generator's version attribute as free text about the generating agent, so Version.Semantic and Version.Tools would refuse valid feeds
-        public let version: String?
+        public let version: Version.Opaque?
 
         public let base: IETF.RFC.`3987`.IRI?
 
@@ -20,9 +19,7 @@ extension IETF.RFC.`4287` {
         public init(
             value: String,
             uri: IETF.RFC.`3987`.IRI? = nil,
-            // swift-linter:disable:next raw concept
-            // REASON: RFC 4287 leaves the generator's version attribute as free text about the generating agent, so Version.Semantic and Version.Tools would refuse valid feeds
-            version: String? = nil,
+            version: Version.Opaque? = nil,
             base: IETF.RFC.`3987`.IRI? = nil,
             lang: IETF.RFC.`5646`.Tag? = nil
         ) {
@@ -38,9 +35,7 @@ extension IETF.RFC.`4287` {
             value: String,
 
             uri: (any IETF.RFC.`3987`.IRI.Representable)?,
-            // swift-linter:disable:next raw concept
-            // REASON: RFC 4287 leaves the generator's version attribute as free text about the generating agent, so Version.Semantic and Version.Tools would refuse valid feeds
-            version: String? = nil,
+            version: Version.Opaque? = nil,
 
             base: (any IETF.RFC.`3987`.IRI.Representable)? = nil,
             lang: IETF.RFC.`5646`.Tag? = nil
