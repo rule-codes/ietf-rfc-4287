@@ -14,7 +14,7 @@ extension `Ergonomics Tests` {
 }
 
 extension `Ergonomics Tests`.`Ergonomic Improvements Tests`.Unit {
-    @Test func `category expressible by string literal`() async throws {
+    @Test(.timeLimit(.minutes(1))) func `category expressible by string literal`() async throws {
         let category: IETF.RFC.`4287`.Category = "Technology"
         #expect(category.term == "Technology")
         #expect(category.scheme == nil)
@@ -27,7 +27,7 @@ extension `Ergonomics Tests`.`Ergonomic Improvements Tests`.Unit {
         #expect(categories[2].term == "Politics")
     }
 
-    @Test func `person expressible by string literal`() async throws {
+    @Test(.timeLimit(.minutes(1))) func `person expressible by string literal`() async throws {
         let person: IETF.RFC.`4287`.Person = "John Doe"
         #expect(person.name == "John Doe")
         #expect(person.uri == nil)
@@ -40,7 +40,7 @@ extension `Ergonomics Tests`.`Ergonomic Improvements Tests`.Unit {
         #expect(authors[2].name == "Carol")
     }
 
-    @Test func `link expressible by string literal`() async throws {
+    @Test(.timeLimit(.minutes(1))) func `link expressible by string literal`() async throws {
         let link: IETF.RFC.`4287`.Link = try .init(href: .init("https://example.com/post"))
         #expect(link.href == "https://example.com/post")
         #expect(link.rel == nil)
