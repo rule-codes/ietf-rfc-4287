@@ -120,7 +120,11 @@ extension IETF.RFC.`4287`.Content.Kind {
                 self = .text
                 return
             }
-            self = (try? IETF.RFC.`9110`.MediaType(stringValue)).map(Self.media) ?? .text
+            do {
+                self = .media(try IETF.RFC.`9110`.MediaType(stringValue))
+            } catch {
+                self = .text
+            }
         }
     }
 
