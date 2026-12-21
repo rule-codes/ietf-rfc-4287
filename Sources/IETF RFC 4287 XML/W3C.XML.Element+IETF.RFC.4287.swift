@@ -16,72 +16,86 @@
 
     extension W3C.XML.Element {
         public init(_ feed: IETF.RFC.`4287`.Feed) throws(W3C.XML.Parse.Error) {
-            var content: [W3C.XML.Element] = feed.authors.map { W3C.XML.Element(atom: "author", $0.person) }
-            content += feed.categories.map(W3C.XML.Element.init)
-            content += feed.contributors.map { W3C.XML.Element(atom: "contributor", $0.person) }
-            content += [feed.generator.map(W3C.XML.Element.init)].compactMap(\.self)
-            content += [feed.icon.map { W3C.XML.Element(atom: "icon", $0.description) }].compactMap(\.self)
-            content.append(W3C.XML.Element(atom: "id", feed.id.description))
-            content += feed.links.map(W3C.XML.Element.init)
-            content += [feed.logo.map { W3C.XML.Element(atom: "logo", $0.description) }].compactMap(\.self)
-            content += [try feed.rights.map { rights throws(W3C.XML.Parse.Error) in try W3C.XML.Element(atom: "rights", rights.text) }].compactMap(\.self)
-            content += [try feed.subtitle.map { subtitle throws(W3C.XML.Parse.Error) in try W3C.XML.Element(atom: "subtitle", subtitle.text) }].compactMap(\.self)
-            content.append(try W3C.XML.Element(atom: "title", feed.title.text))
-            content.append(W3C.XML.Element(atom: "updated", feed.updated.description))
-            for entry in feed.entries { content.append(try W3C.XML.Element(entry)) }
+            var content: [W3C.XML.Content] = []
+            content.reserveCapacity(feed.authors.count + feed.categories.count + feed.contributors.count + feed.links.count + feed.entries.count + 8)
+            for author in feed.authors { content.append(.element(W3C.XML.Element(atom: "author", author.person))) }
+            for category in feed.categories { content.append(.element(W3C.XML.Element(category))) }
+            for contributor in feed.contributors { content.append(.element(W3C.XML.Element(atom: "contributor", contributor.person))) }
+            if let generator = feed.generator { content.append(.element(W3C.XML.Element(generator))) }
+            if let icon = feed.icon { content.append(.element(W3C.XML.Element(atom: "icon", icon.description))) }
+            content.append(.element(W3C.XML.Element(atom: "id", feed.id.description)))
+            for link in feed.links { content.append(.element(W3C.XML.Element(link))) }
+            if let logo = feed.logo { content.append(.element(W3C.XML.Element(atom: "logo", logo.description))) }
+            if let rights = feed.rights { content.append(.element(try W3C.XML.Element(atom: "rights", rights.text))) }
+            if let subtitle = feed.subtitle { content.append(.element(try W3C.XML.Element(atom: "subtitle", subtitle.text))) }
+            content.append(.element(try W3C.XML.Element(atom: "title", feed.title.text)))
+            content.append(.element(W3C.XML.Element(atom: "updated", feed.updated.description)))
+            for entry in feed.entries { content.append(.element(try W3C.XML.Element(entry))) }
+            var attributes: [W3C.XML.Attribute] = []
+            W3C.XML.Attribute.common(base: feed.base, lang: feed.lang, into: &attributes)
             self.init(
                 name: "feed",
-                attributes: W3C.XML.Attribute.common(base: feed.base, lang: feed.lang),
-                content: content.map(W3C.XML.Content.element),
+                attributes: attributes,
+                content: content,
                 namespaces: [W3C.XML.Namespace(uri: "http://www.w3.org/2005/Atom")]
             )
         }
 
         public init(_ entry: IETF.RFC.`4287`.Entry) throws(W3C.XML.Parse.Error) {
-            var content: [W3C.XML.Element] = entry.authors.map { W3C.XML.Element(atom: "author", $0.person) }
-            content += entry.categories.map(W3C.XML.Element.init)
-            content += [try entry.content.map { content throws(W3C.XML.Parse.Error) in try W3C.XML.Element(content) }].compactMap(\.self)
-            content += entry.contributors.map { W3C.XML.Element(atom: "contributor", $0.person) }
-            content.append(W3C.XML.Element(atom: "id", entry.id.description))
-            content += entry.links.map(W3C.XML.Element.init)
-            content += [entry.published.map { W3C.XML.Element(atom: "published", $0.description) }].compactMap(\.self)
-            content += [try entry.rights.map { rights throws(W3C.XML.Parse.Error) in try W3C.XML.Element(atom: "rights", rights.text) }].compactMap(\.self)
-            content += [try entry.source.map { source throws(W3C.XML.Parse.Error) in try W3C.XML.Element(source) }].compactMap(\.self)
-            content += [try entry.summary.map { summary throws(W3C.XML.Parse.Error) in try W3C.XML.Element(atom: "summary", summary.text) }].compactMap(\.self)
-            content.append(try W3C.XML.Element(atom: "title", entry.title.text))
-            content.append(W3C.XML.Element(atom: "updated", entry.updated.description))
-            self.init(name: "entry", attributes: W3C.XML.Attribute.common(base: entry.base, lang: entry.lang), content: content.map(W3C.XML.Content.element))
+            var content: [W3C.XML.Content] = []
+            content.reserveCapacity(entry.authors.count + entry.categories.count + entry.contributors.count + entry.links.count + 8)
+            for author in entry.authors { content.append(.element(W3C.XML.Element(atom: "author", author.person))) }
+            for category in entry.categories { content.append(.element(W3C.XML.Element(category))) }
+            if let body = entry.content { content.append(.element(try W3C.XML.Element(body))) }
+            for contributor in entry.contributors { content.append(.element(W3C.XML.Element(atom: "contributor", contributor.person))) }
+            content.append(.element(W3C.XML.Element(atom: "id", entry.id.description)))
+            for link in entry.links { content.append(.element(W3C.XML.Element(link))) }
+            if let published = entry.published { content.append(.element(W3C.XML.Element(atom: "published", published.description))) }
+            if let rights = entry.rights { content.append(.element(try W3C.XML.Element(atom: "rights", rights.text))) }
+            if let source = entry.source { content.append(.element(try W3C.XML.Element(source))) }
+            if let summary = entry.summary { content.append(.element(try W3C.XML.Element(atom: "summary", summary.text))) }
+            content.append(.element(try W3C.XML.Element(atom: "title", entry.title.text)))
+            content.append(.element(W3C.XML.Element(atom: "updated", entry.updated.description)))
+            var attributes: [W3C.XML.Attribute] = []
+            W3C.XML.Attribute.common(base: entry.base, lang: entry.lang, into: &attributes)
+            self.init(name: "entry", attributes: attributes, content: content)
         }
 
         public init(_ source: IETF.RFC.`4287`.Source) throws(W3C.XML.Parse.Error) {
-            var content: [W3C.XML.Element] = source.authors.map { W3C.XML.Element(atom: "author", $0.person) }
-            content += source.categories.map(W3C.XML.Element.init)
-            content += source.contributors.map { W3C.XML.Element(atom: "contributor", $0.person) }
-            content += [source.generator.map(W3C.XML.Element.init)].compactMap(\.self)
-            content += [source.icon.map { W3C.XML.Element(atom: "icon", $0.description) }].compactMap(\.self)
-            content += [source.id.map { W3C.XML.Element(atom: "id", $0.description) }].compactMap(\.self)
-            content += source.links.map(W3C.XML.Element.init)
-            content += [source.logo.map { W3C.XML.Element(atom: "logo", $0.description) }].compactMap(\.self)
-            content += [try source.rights.map { rights throws(W3C.XML.Parse.Error) in try W3C.XML.Element(atom: "rights", rights.text) }].compactMap(\.self)
-            content += [try source.subtitle.map { subtitle throws(W3C.XML.Parse.Error) in try W3C.XML.Element(atom: "subtitle", subtitle.text) }].compactMap(\.self)
-            content += [try source.title.map { title throws(W3C.XML.Parse.Error) in try W3C.XML.Element(atom: "title", title.text) }].compactMap(\.self)
-            content += [source.updated.map { W3C.XML.Element(atom: "updated", $0.description) }].compactMap(\.self)
-            self.init(name: "source", attributes: W3C.XML.Attribute.common(base: source.base, lang: source.lang), content: content.map(W3C.XML.Content.element))
+            var content: [W3C.XML.Content] = []
+            content.reserveCapacity(source.authors.count + source.categories.count + source.contributors.count + source.links.count + 8)
+            for author in source.authors { content.append(.element(W3C.XML.Element(atom: "author", author.person))) }
+            for category in source.categories { content.append(.element(W3C.XML.Element(category))) }
+            for contributor in source.contributors { content.append(.element(W3C.XML.Element(atom: "contributor", contributor.person))) }
+            if let generator = source.generator { content.append(.element(W3C.XML.Element(generator))) }
+            if let icon = source.icon { content.append(.element(W3C.XML.Element(atom: "icon", icon.description))) }
+            if let id = source.id { content.append(.element(W3C.XML.Element(atom: "id", id.description))) }
+            for link in source.links { content.append(.element(W3C.XML.Element(link))) }
+            if let logo = source.logo { content.append(.element(W3C.XML.Element(atom: "logo", logo.description))) }
+            if let rights = source.rights { content.append(.element(try W3C.XML.Element(atom: "rights", rights.text))) }
+            if let subtitle = source.subtitle { content.append(.element(try W3C.XML.Element(atom: "subtitle", subtitle.text))) }
+            if let title = source.title { content.append(.element(try W3C.XML.Element(atom: "title", title.text))) }
+            if let updated = source.updated { content.append(.element(W3C.XML.Element(atom: "updated", updated.description))) }
+            var attributes: [W3C.XML.Attribute] = []
+            W3C.XML.Attribute.common(base: source.base, lang: source.lang, into: &attributes)
+            self.init(name: "source", attributes: attributes, content: content)
         }
 
         public init(atom name: String, _ person: IETF.RFC.`4287`.Person) {
-            let content: [W3C.XML.Element?] = [
-                W3C.XML.Element(atom: "name", person.name),
-                person.uri.map { W3C.XML.Element(atom: "uri", $0.description) },
-                person.email.map { W3C.XML.Element(atom: "email", $0.description) },
-            ]
-            self.init(name: name, attributes: W3C.XML.Attribute.common(base: person.base, lang: person.lang), content: content.compactMap { $0.map(W3C.XML.Content.element) })
+            var content: [W3C.XML.Content] = [.element(W3C.XML.Element(atom: "name", person.name))]
+            if let uri = person.uri { content.append(.element(W3C.XML.Element(atom: "uri", uri.description))) }
+            if let email = person.email { content.append(.element(W3C.XML.Element(atom: "email", email.description))) }
+            var attributes: [W3C.XML.Attribute] = []
+            W3C.XML.Attribute.common(base: person.base, lang: person.lang, into: &attributes)
+            self.init(name: name, attributes: attributes, content: content)
         }
 
         public init(atom name: String, _ text: IETF.RFC.`4287`.Text) throws(W3C.XML.Parse.Error) {
+            var attributes = [W3C.XML.Attribute(name: "type", value: text.type.rawValue)]
+            W3C.XML.Attribute.common(base: text.base, lang: text.lang, into: &attributes)
             self.init(
                 name: name,
-                attributes: [W3C.XML.Attribute(name: "type", value: text.type.rawValue)] + W3C.XML.Attribute.common(base: text.base, lang: text.lang),
+                attributes: attributes,
                 content: text.type == .xhtml ? [.element(try W3C.XML.Element(xhtml: text.value))] : [.text(text.value)]
             )
         }
@@ -95,8 +109,8 @@
                 case .media(let media): media.description
                 }
             var attributes = [W3C.XML.Attribute(name: "type", value: type)]
-            attributes += [content.src.map { W3C.XML.Attribute(name: "src", value: $0.description) }].compactMap(\.self)
-            attributes += W3C.XML.Attribute.common(base: content.base, lang: content.lang)
+            if let src = content.src { attributes.append(W3C.XML.Attribute(name: "src", value: src.description)) }
+            W3C.XML.Attribute.common(base: content.base, lang: content.lang, into: &attributes)
             let body: [W3C.XML.Content] =
                 switch (content.type, content.value) {
                 case (_, nil): []
@@ -108,33 +122,28 @@
 
         public init(_ link: IETF.RFC.`4287`.Link) {
             var attributes = [W3C.XML.Attribute(name: "href", value: link.href.description)]
-            attributes += [
-                link.rel.map { W3C.XML.Attribute(name: "rel", value: $0.value) },
-                link.type.map { W3C.XML.Attribute(name: "type", value: $0) },
-                link.hreflang.map { W3C.XML.Attribute(name: "hreflang", value: $0) },
-                link.title.map { W3C.XML.Attribute(name: "title", value: $0) },
-                link.length.map { W3C.XML.Attribute(name: "length", value: "\($0)") },
-            ].compactMap(\.self)
-            attributes += W3C.XML.Attribute.common(base: link.base, lang: link.lang)
+            if let rel = link.rel { attributes.append(W3C.XML.Attribute(name: "rel", value: rel.value)) }
+            if let type = link.type { attributes.append(W3C.XML.Attribute(name: "type", value: type)) }
+            if let hreflang = link.hreflang { attributes.append(W3C.XML.Attribute(name: "hreflang", value: hreflang)) }
+            if let title = link.title { attributes.append(W3C.XML.Attribute(name: "title", value: title)) }
+            if let length = link.length { attributes.append(W3C.XML.Attribute(name: "length", value: "\(length)")) }
+            W3C.XML.Attribute.common(base: link.base, lang: link.lang, into: &attributes)
             self.init(name: "link", attributes: attributes)
         }
 
         public init(_ category: IETF.RFC.`4287`.Category) {
             var attributes = [W3C.XML.Attribute(name: "term", value: category.term)]
-            attributes += [
-                category.scheme.map { W3C.XML.Attribute(name: "scheme", value: $0.description) },
-                category.label.map { W3C.XML.Attribute(name: "label", value: $0) },
-            ].compactMap(\.self)
-            attributes += W3C.XML.Attribute.common(base: category.base, lang: category.lang)
+            if let scheme = category.scheme { attributes.append(W3C.XML.Attribute(name: "scheme", value: scheme.description)) }
+            if let label = category.label { attributes.append(W3C.XML.Attribute(name: "label", value: label)) }
+            W3C.XML.Attribute.common(base: category.base, lang: category.lang, into: &attributes)
             self.init(name: "category", attributes: attributes)
         }
 
         public init(_ generator: IETF.RFC.`4287`.Generator) {
-            var attributes = [
-                generator.uri.map { W3C.XML.Attribute(name: "uri", value: $0.description) },
-                generator.version.map { W3C.XML.Attribute(name: "version", value: $0.value) },
-            ].compactMap(\.self)
-            attributes += W3C.XML.Attribute.common(base: generator.base, lang: generator.lang)
+            var attributes: [W3C.XML.Attribute] = []
+            if let uri = generator.uri { attributes.append(W3C.XML.Attribute(name: "uri", value: uri.description)) }
+            if let version = generator.version { attributes.append(W3C.XML.Attribute(name: "version", value: version.value)) }
+            W3C.XML.Attribute.common(base: generator.base, lang: generator.lang, into: &attributes)
             self.init(name: "generator", attributes: attributes, content: [.text(generator.value)])
         }
 
@@ -155,11 +164,9 @@
     }
 
     extension W3C.XML.Attribute {
-        static func common(base: IETF.RFC.`3987`.IRI?, lang: IETF.RFC.`5646`.Tag?) -> [Self] {
-            [
-                base.map { W3C.XML.Attribute(name: W3C.XML.Name(local: "base", prefix: "xml"), value: $0.description) },
-                lang.map { W3C.XML.Attribute(name: W3C.XML.Name(local: "lang", prefix: "xml"), value: $0.description) },
-            ].compactMap(\.self)
+        static func common(base: IETF.RFC.`3987`.IRI?, lang: IETF.RFC.`5646`.Tag?, into attributes: inout [Self]) {
+            if let base { attributes.append(W3C.XML.Attribute(name: W3C.XML.Name(local: "base", prefix: "xml"), value: base.description)) }
+            if let lang { attributes.append(W3C.XML.Attribute(name: W3C.XML.Name(local: "lang", prefix: "xml"), value: lang.description)) }
         }
     }
 #endif
