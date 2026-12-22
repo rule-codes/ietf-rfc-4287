@@ -3,7 +3,7 @@ public import IETF_RFC_5646
 public import IETF_RFC_9110
 
 extension IETF.RFC.`4287` {
-    @frozen public struct Content: Hashable, Sendable, Codable {
+    @frozen public struct Content: Hashable, Codable {
         public let type: Kind
 
         public let value: String?
@@ -28,21 +28,6 @@ extension IETF.RFC.`4287` {
             self.lang = lang
         }
 
-        @available(*, deprecated, message: "pass an IETF.RFC.`3987`.IRI; write .iri after any other IRI.Representable")
-        public init(
-            value: String,
-            type: Kind = .text,
-
-            base: (any IETF.RFC.`3987`.IRI.Representable)? = nil,
-            lang: IETF.RFC.`5646`.Tag? = nil
-        ) {
-            self.value = value
-            self.type = type
-            self.src = nil
-            self.base = base?.iri
-            self.lang = lang
-        }
-
         public init(
             rawBytes: [UInt8],
             mediaType: IETF.RFC.`9110`.MediaType,
@@ -54,21 +39,6 @@ extension IETF.RFC.`4287` {
             self.type = .media(mediaType)
             self.src = nil
             self.base = base
-            self.lang = lang
-        }
-
-        @available(*, deprecated, message: "pass an IETF.RFC.`3987`.IRI; write .iri after any other IRI.Representable")
-        public init(
-            rawBytes: [UInt8],
-            mediaType: IETF.RFC.`9110`.MediaType,
-
-            base: (any IETF.RFC.`3987`.IRI.Representable)? = nil,
-            lang: IETF.RFC.`5646`.Tag? = nil
-        ) {
-            self.value = rawBytes.map { Byte($0) }.base64()
-            self.type = .media(mediaType)
-            self.src = nil
-            self.base = base?.iri
             self.lang = lang
         }
 
@@ -83,27 +53,6 @@ extension IETF.RFC.`4287` {
             self.src = src
             self.base = base
             self.lang = lang
-        }
-
-        public init(
-            src: some IETF.RFC.`3987`.IRI.Representable,
-            type: Kind = .text,
-
-            base: IETF.RFC.`3987`.IRI? = nil,
-            lang: IETF.RFC.`5646`.Tag? = nil
-        ) {
-            self.init(src: src.iri, type: type, base: base, lang: lang)
-        }
-
-        @available(*, deprecated, message: "pass an IETF.RFC.`3987`.IRI; write .iri after any other IRI.Representable")
-        public init(
-            src: some IETF.RFC.`3987`.IRI.Representable,
-            type: Kind = .text,
-
-            base: (any IETF.RFC.`3987`.IRI.Representable)? = nil,
-            lang: IETF.RFC.`5646`.Tag? = nil
-        ) {
-            self.init(src: src.iri, type: type, base: base?.iri, lang: lang)
         }
     }
 }

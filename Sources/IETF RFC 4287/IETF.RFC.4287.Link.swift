@@ -3,9 +3,7 @@ import IETF_RFC_3987
 public import IETF_RFC_5646
 
 extension IETF.RFC.`4287` {
-
-    @frozen public struct Link: Hashable, Sendable {
-
+    @frozen public struct Link: Hashable {
         public let href: IETF.RFC.`3987`.IRI
 
         public let rel: Relation?
@@ -41,59 +39,10 @@ extension IETF.RFC.`4287` {
             self.base = base
             self.lang = lang
         }
-
-        public init(
-            href: some IETF.RFC.`3987`.IRI.Representable,
-            rel: Relation? = nil,
-            type: String? = nil,
-            hreflang: String? = nil,
-            title: String? = nil,
-            length: Cardinal? = nil,
-            base: IETF.RFC.`3987`.IRI? = nil,
-            lang: IETF.RFC.`5646`.Tag? = nil
-        ) {
-            self.init(
-                href: href.iri,
-                rel: rel,
-                type: type,
-                hreflang: hreflang,
-                title: title,
-                length: length,
-                base: base,
-                lang: lang
-            )
-        }
     }
 }
 
 extension IETF.RFC.`4287`.Link {
-
-    @available(*, deprecated, message: "pass an IETF.RFC.`3987`.IRI; write .iri after any other IRI.Representable")
-    public init(
-        href: some IETF.RFC.`3987`.IRI.Representable,
-        rel: Relation? = nil,
-        type: String? = nil,
-        hreflang: String? = nil,
-        title: String? = nil,
-        length: Cardinal? = nil,
-        base: (any IETF.RFC.`3987`.IRI.Representable)? = nil,
-        lang: IETF.RFC.`5646`.Tag? = nil
-    ) {
-        self.init(
-            href: href.iri,
-            rel: rel,
-            type: type,
-            hreflang: hreflang,
-            title: title,
-            length: length,
-            base: base?.iri,
-            lang: lang
-        )
-    }
-}
-
-extension IETF.RFC.`4287`.Link {
-
     public var isAlternate: Bool {
         rel == .alternate || rel == nil
     }

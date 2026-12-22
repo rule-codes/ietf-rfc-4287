@@ -1,6 +1,6 @@
 extension IETF.RFC.`4287` {
 
-    @frozen public enum Error: Swift::Error, Hashable, Sendable {
+    @frozen public enum Error: Swift::Error, Hashable {
         case feedRequiresAuthors
         case entryRequiresContentOrAlternateLink
         case invalidDateFormat(String)

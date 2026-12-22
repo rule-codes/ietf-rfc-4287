@@ -73,6 +73,11 @@ let package = Package(
                 .product(name: "Calendar Gregorian", package: "calendar"),
                 .target(name: "IETF RFC 4287"),
                 .target(name: "IETF RFC 4287 XML"),
+                .product(name: "Cardinal", package: "cardinal"),
+                .product(name: "IETF RFC 2822", package: "ietf-rfc-2822"),
+                .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
+                .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+                .product(name: "Version", package: "version"),
                 .product(name: "W3C XML", package: "w3c-xml"),
             ]
         ),
@@ -82,6 +87,7 @@ let package = Package(
                 .product(name: "Calendar Gregorian", package: "calendar"),
                 .target(name: "IETF RFC 4287"),
                 .product(name: "Binary", package: "binary"),
+                .product(name: "IETF RFC 2822", package: "ietf-rfc-2822"),
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
             ]

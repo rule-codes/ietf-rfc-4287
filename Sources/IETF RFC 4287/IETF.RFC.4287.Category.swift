@@ -2,9 +2,7 @@ import IETF_RFC_3987
 public import IETF_RFC_5646
 
 extension IETF.RFC.`4287` {
-
-    @frozen public struct Category: Hashable, Sendable, Codable {
-
+    @frozen public struct Category: Hashable, Codable {
         public let term: String
 
         public let scheme: IETF.RFC.`3987`.IRI?
@@ -32,24 +30,7 @@ extension IETF.RFC.`4287` {
     }
 }
 
-extension IETF.RFC.`4287`.Category {
-
-    @available(*, deprecated, message: "pass an IETF.RFC.`3987`.IRI; write .iri after any other IRI.Representable")
-    public init(
-        term: String,
-
-        scheme: (any IETF.RFC.`3987`.IRI.Representable)?,
-        label: String? = nil,
-
-        base: (any IETF.RFC.`3987`.IRI.Representable)? = nil,
-        lang: IETF.RFC.`5646`.Tag? = nil
-    ) {
-        self.init(term: term, scheme: scheme?.iri, label: label, base: base?.iri, lang: lang)
-    }
-}
-
 extension IETF.RFC.`4287`.Category: ExpressibleByStringLiteral {
-
     public init(stringLiteral value: String) {
         self.init(term: value, scheme: nil, label: nil)
     }

@@ -1,9 +1,7 @@
 public import IETF_RFC_5646
 
 extension IETF.RFC.`4287` {
-
-    @frozen public struct Summary: Hashable, Sendable, Codable {
-
+    @frozen public struct Summary: Hashable, Codable {
         public let text: Text
 
         public init(_ text: Text) {
@@ -19,22 +17,10 @@ extension IETF.RFC.`4287` {
         ) {
             self.text = Text(value, type: type, base: base, lang: lang)
         }
-
-        @available(*, deprecated, message: "pass an IETF.RFC.`3987`.IRI; write .iri after any other IRI.Representable")
-        public init(
-            _ value: String,
-            type: Text.ContentType = .text,
-
-            base: (any IETF.RFC.`3987`.IRI.Representable)? = nil,
-            lang: IETF.RFC.`5646`.Tag? = nil
-        ) {
-            self.text = Text(value, type: type, base: base, lang: lang)
-        }
     }
 }
 
 extension IETF.RFC.`4287`.Summary {
-
     public var value: String { text.value }
 
     public var type: IETF.RFC.`4287`.Text.ContentType { text.type }
@@ -45,7 +31,6 @@ extension IETF.RFC.`4287`.Summary {
 }
 
 extension IETF.RFC.`4287`.Summary: ExpressibleByStringLiteral {
-
     public init(stringLiteral value: String) {
         self.init(value, type: .text)
     }

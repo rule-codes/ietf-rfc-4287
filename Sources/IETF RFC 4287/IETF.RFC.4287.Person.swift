@@ -3,9 +3,7 @@ import IETF_RFC_3987
 public import IETF_RFC_5646
 
 extension IETF.RFC.`4287` {
-
-    @frozen public struct Person: Hashable, Sendable {
-
+    @frozen public struct Person: Hashable {
         public let name: String
 
         public let uri: IETF.RFC.`3987`.IRI?
@@ -32,25 +30,7 @@ extension IETF.RFC.`4287` {
     }
 }
 
-extension IETF.RFC.`4287`.Person {
-
-    @available(*, deprecated, message: "pass an IETF.RFC.`3987`.IRI; write .iri after any other IRI.Representable")
-    public init(
-        name: String,
-
-        uri: (any IETF.RFC.`3987`.IRI.Representable)?,
-        email: IETF.RFC.`2822`.AddrSpec? = nil,
-
-        base: (any IETF.RFC.`3987`.IRI.Representable)? = nil,
-        lang: IETF.RFC.`5646`.Tag? = nil
-    ) {
-        self.init(name: name, uri: uri?.iri, email: email, base: base?.iri, lang: lang)
-    }
-
-}
-
 extension IETF.RFC.`4287`.Person: ExpressibleByStringLiteral {
-
     public init(stringLiteral value: String) {
         self.init(name: value, uri: nil, email: nil)
     }
