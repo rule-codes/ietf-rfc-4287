@@ -1,14 +1,58 @@
 # ietf-rfc-4287
 
-Use this package when you need to model an Atom feed (RFC 4287) as values and have its structural rules checked when you build it. Start from `IETF.RFC.`4287`.Feed` and `IETF.RFC.`4287`.Entry`. To write a feed as Atom XML, add `IETF RFC 4287 XML` and encode `W3C.XML.Document(feed)`. The package does not read Atom XML, and its `Codable` conformances give a keyed form of the same fields. For RSS, use rssboard-org-rss. For JSON Feed, use jsonfeed-org-json-feed.
+Use this package when you need to model an Atom feed (RFC 4287) as values and have its structural rules checked when you build it.
 
-## Laws
+Class: standard.
 
-- `IETF RFC 4287 XML` writes a feed in the Atom namespace with every element the model holds, `xml:base` and `xml:lang` as attributes, and xhtml text or content as an XHTML `div`; markup that is not well-formed XML throws instead of being written as text.
-- An entry needs content or an alternate link. A link with no `rel` counts as alternate.
-- An entry whose content points elsewhere through `src`, or whose content needs Base64, must also have a summary.
-- Content needs Base64 when its type is a media type that is not `text/*` and does not end in `/xml` or `+xml`. The comparison ignores case, so `Application/XML` is not Base64 and `application/xmlish` is.
-- `IETF.RFC.`4287`.Content.init(rawBytes:mediaType:base:lang:)` stores the bytes Base64-encoded in `value`.
-- A feed with entries needs authors: either the feed has at least one, or every entry has its own. A feed with no entries may have no authors.
-- The content types `text`, `html` and `xhtml` encode as those words. Any other content type encodes as its media type string, and decoding maps the three words back to the named cases.
-- A person encodes its `uri`, `email` and `base` as plain strings. Decoding an `email` that is not a valid address fails with a data-corrupted `DecodingError`.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/ietf-rfc-4287", branch: "main")`
+- `.product(name: "IETF RFC 4287", package: "ietf-rfc-4287")`
+- `.product(name: "IETF RFC 4287 XML", package: "ietf-rfc-4287")`
+
+## Products
+
+- `IETF RFC 4287` (library)
+- `IETF RFC 4287 XML` (library)
+
+## Traits
+
+- `W3CXML`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### IETF_RFC_4287
+
+- `IETF.RFC.4287` (enum)
+- `IETF.RFC.4287.Author` (struct)
+- `IETF.RFC.4287.Category` (struct)
+- `IETF.RFC.4287.Content` (struct)
+- `IETF.RFC.4287.Content.Kind` (enum)
+- `IETF.RFC.4287.Contributor` (struct)
+- `IETF.RFC.4287.Entry` (struct)
+- `IETF.RFC.4287.Entry.Error` (enum)
+- `IETF.RFC.4287.Error` (enum)
+- `IETF.RFC.4287.Feed` (struct)
+- `IETF.RFC.4287.Feed.Error` (enum)
+- `IETF.RFC.4287.Generator` (struct)
+- `IETF.RFC.4287.Link` (struct)
+- `IETF.RFC.4287.Link.Relation` (struct)
+- `IETF.RFC.4287.Person` (struct)
+- `IETF.RFC.4287.Person.Error` (enum)
+- `IETF.RFC.4287.Rights` (struct)
+- `IETF.RFC.4287.Source` (struct)
+- `IETF.RFC.4287.Subtitle` (struct)
+- `IETF.RFC.4287.Summary` (struct)
+- `IETF.RFC.4287.Text` (struct)
+- `IETF.RFC.4287.Text.ContentType` (enum)
+- `IETF.RFC.4287.Title` (struct)
