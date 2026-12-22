@@ -74,8 +74,6 @@ let package = Package(
                 .target(name: "IETF RFC 4287"),
                 .target(name: "IETF RFC 4287 XML"),
                 .product(name: "W3C XML", package: "w3c-xml"),
-                .product(name: "IETF RFC 3339", package: "ietf-rfc-3339"),
-                .product(name: "IETF RFC 3987", package: "ietf-rfc-3987"),
             ]
         ),
         .testTarget(
