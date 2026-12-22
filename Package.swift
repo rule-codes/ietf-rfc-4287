@@ -78,7 +78,7 @@ let package = Package(
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
                 .product(name: "Version", package: "version"),
-                .product(name: "W3C XML", package: "w3c-xml"),
+                .product(name: "W3C XML", package: "w3c-xml", condition: .when(traits: ["W3CXML"])),
             ]
         ),
         .testTarget(
