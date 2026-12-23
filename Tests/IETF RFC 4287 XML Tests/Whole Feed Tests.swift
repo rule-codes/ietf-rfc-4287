@@ -103,7 +103,7 @@
 
         @Test
         func `every part of a feed, of an entry and of its source is written as its Atom element`() throws {
-            let root = try W3C.XML.parse(W3C.XML.Document(Self.feed()).encode()).root
+            let root = try W3C.XML.Document(W3C.XML.Document(Self.feed()).encode()).root
             let entry = try Self.child("entry", of: root)
             let source = try Self.child("source", of: entry)
             let shared: Set<String> = [

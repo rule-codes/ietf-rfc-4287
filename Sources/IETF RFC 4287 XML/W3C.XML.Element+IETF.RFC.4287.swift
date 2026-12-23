@@ -152,7 +152,7 @@
         }
 
         init(xhtml markup: String) throws(W3C.XML.Parse.Error) {
-            var division = try W3C.XML.parse("<div>\(markup)</div>").root
+            var division = try W3C.XML.Document("<div>\(markup)</div>").root
             if division.children.count == 1, division.content.allSatisfy({ $0.element != nil || $0.text?.allSatisfy(\.isWhitespace) == true }), let only = division.children.first,
                 only.name.local == "div"
             {

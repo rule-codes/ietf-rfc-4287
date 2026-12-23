@@ -31,7 +31,7 @@
                 }
 
                 func parsed(_ feed: IETF.RFC.`4287`.Feed) throws -> W3C.XML.Element {
-                    try W3C.XML.parse(W3C.XML.Document(feed).encode()).root
+                    try W3C.XML.Document(W3C.XML.Document(feed).encode()).root
                 }
 
                 @Test func `the root is an Atom feed carrying its id, title and updated time`() throws {
