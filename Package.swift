@@ -34,6 +34,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-5646", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/version", branch: "main"),
         .package(url: "https://github.com/rule-codes/binary", branch: "main", traits: ["Serializer"]),
         .package(url: "https://github.com/rule-codes/w3c-xml", branch: "main"),
@@ -64,6 +65,8 @@ let package = Package(
                 .product(name: "IETF RFC 3987", package: "ietf-rfc-3987", condition: .when(traits: ["W3CXML"])),
                 .product(name: "IETF RFC 5646", package: "ietf-rfc-5646", condition: .when(traits: ["W3CXML"])),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110", condition: .when(traits: ["W3CXML"])),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["W3CXML"])),
+                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["W3CXML"])),
                 .product(name: "Version", package: "version", condition: .when(traits: ["W3CXML"])),
             ]
         ),

@@ -9,6 +9,11 @@ extension IETF.RFC.`4287`.Link {
         public init(_ value: String) {
             self.value = value
         }
+
+        public init(registered value: String) {
+            let registry = "http://www.iana.org/assignments/relation/"
+            self.value = value.hasPrefix(registry) ? String(value.dropFirst(registry.count)) : value
+        }
     }
 }
 

@@ -14,6 +14,19 @@
         }
     }
 
+    extension W3C.XML.Document {
+        public init(_ document: IETF.RFC.`4287`.Document) throws(W3C.XML.Parse.Error) {
+            switch document {
+            case .feed(let feed): try self.init(feed)
+
+            case .entry(let entry):
+                var root = try W3C.XML.Element(entry)
+                root.namespaces = [W3C.XML.Namespace(uri: "http://www.w3.org/2005/Atom")]
+                self.init(declaration: W3C.XML.Declaration(version: .v1_0, encoding: "UTF-8"), root: root)
+            }
+        }
+    }
+
     extension W3C.XML.Element {
         public init(_ feed: IETF.RFC.`4287`.Feed) throws(W3C.XML.Parse.Error) {
             var content: [W3C.XML.Content] = []
@@ -115,6 +128,10 @@
                 switch (content.type, content.value) {
                 case (_, nil): []
                 case (.xhtml, let value?): [.element(try W3C.XML.Element(xhtml: value))]
+
+                case (.media(let media), let value?) where media.isXML && value.trimmed.hasPrefix("<"):
+                    try W3C.XML.Document("<a>\(value)</a>").root.content
+
                 case (_, let value?): [.text(value)]
                 }
             self.init(name: "content", attributes: attributes, content: body)
@@ -153,11 +170,7 @@
 
         init(xhtml markup: String) throws(W3C.XML.Parse.Error) {
             var division = try W3C.XML.Document("<div>\(markup)</div>").root
-            if division.children.count == 1, division.content.allSatisfy({ $0.element != nil || $0.text?.allSatisfy(\.isWhitespace) == true }), let only = division.children.first,
-                only.name.local == "div"
-            {
-                division = only
-            }
+            if let only = division.onlyDivision { division = only }
             division.namespaces = [W3C.XML.Namespace(uri: "http://www.w3.org/1999/xhtml")]
             self = division
         }

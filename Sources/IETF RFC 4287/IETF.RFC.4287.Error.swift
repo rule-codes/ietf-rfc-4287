@@ -7,5 +7,7 @@ extension IETF.RFC.`4287` {
         case invalidXML(String)
         case missingRequiredElement(String)
         case invalidElementValue(String, String)
+        case unexpectedElement(String)
+        case repeatedElement(String)
     }
 }
