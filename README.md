@@ -39,6 +39,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `IETF.RFC.4287.Content` (struct)
 - `IETF.RFC.4287.Content.Kind` (enum)
 - `IETF.RFC.4287.Contributor` (struct)
+- `IETF.RFC.4287.Document` (enum)
 - `IETF.RFC.4287.Entry` (struct)
 - `IETF.RFC.4287.Entry.Error` (enum)
 - `IETF.RFC.4287.Error` (enum)
@@ -56,3 +57,10 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 - `IETF.RFC.4287.Text` (struct)
 - `IETF.RFC.4287.Text.ContentType` (enum)
 - `IETF.RFC.4287.Title` (struct)
+
+### IETF_RFC_4287_XML
+
+- `IETF.RFC.4287.Report` (struct)
+- `IETF.RFC.4287.Report.Extension` (struct)
+- `IETF.RFC.4287.Report.Omission` (struct)
+- `IETF.RFC.4287.Report.Step` (struct)
