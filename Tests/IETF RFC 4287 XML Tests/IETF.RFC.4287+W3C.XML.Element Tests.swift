@@ -221,6 +221,8 @@
             #expect(xml?.value == #"<m:x xmlns:m="urn:m" a="1"><m:y/></m:x>"#)
             let binary = "<summary>s</summary><content type=\"image/png\">\nAQID\n</content>"
             #expect(try Self.content(binary)?.value == "\nAQID\n")
+            let spaced = "<summary>s</summary><content type=\"image/png\">\n  AQ ID\n\tBAU=\n</content>"
+            #expect(try Self.content(spaced)?.value == "\n  AQ ID\n\tBAU=\n")
             let elsewhere = try Self.content(#"<summary>s</summary><content type="image/png" src="http://a.example/p.png"/>"#)
             #expect(elsewhere?.src == "http://a.example/p.png")
             #expect(elsewhere?.value == nil)

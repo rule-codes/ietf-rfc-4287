@@ -282,7 +282,7 @@
                 case .text, .html, .media: node.text(&report)
                 }
             self.init(value: value, type: type, base: node.base, lang: node.lang)
-            guard requiresBase64Encoding, [Byte](base64Encoded: value) == nil else { return }
+            guard requiresBase64Encoding, [Byte](base64Encoded: value, strictness: .lenient) == nil else { return }
             throw .invalidElementValue("content", "base64")
         }
     }
