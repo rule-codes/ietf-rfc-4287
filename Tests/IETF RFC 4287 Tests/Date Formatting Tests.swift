@@ -18,7 +18,7 @@ extension `Date Formatting Tests` {
 extension `Date Formatting Tests`.`RFC 3339 DateTime Tests`.Unit {
     @Test(.timeLimit(.minutes(1))) func `create date time from components`() async throws {
         let time = try Calendar.Gregorian.Moment(year: 2021, month: 1, day: 1, hour: 0, minute: 0, second: 0)
-        let dateTime = IETF.RFC.`3339`.DateTime(time: time, offset: .utc)
+        let dateTime = try IETF.RFC.`3339`.DateTime(time: time, offset: .utc)
 
         #expect(dateTime.time.year == 2021)
         #expect(dateTime.time.month == 1)
@@ -38,7 +38,7 @@ extension `Date Formatting Tests`.`RFC 3339 DateTime Tests`.Unit {
 
     @Test(.timeLimit(.minutes(1))) func `format RFC 3339 string`() async throws {
         let time = try Calendar.Gregorian.Moment(year: 2021, month: 1, day: 1, hour: 12, minute: 30, second: 45)
-        let dateTime = IETF.RFC.`3339`.DateTime(time: time, offset: .utc)
+        let dateTime = try IETF.RFC.`3339`.DateTime(time: time, offset: .utc)
 
         let formatted = String(dateTime)
 
@@ -49,7 +49,7 @@ extension `Date Formatting Tests`.`RFC 3339 DateTime Tests`.Unit {
 
     @Test(.timeLimit(.minutes(1))) func `round trip date time formatting`() async throws {
         let time = try Calendar.Gregorian.Moment(year: 2021, month: 6, day: 15, hour: 14, minute: 30, second: 0)
-        let original = IETF.RFC.`3339`.DateTime(time: time, offset: .utc)
+        let original = try IETF.RFC.`3339`.DateTime(time: time, offset: .utc)
 
         let formatted = String(original)
         let parsed = try IETF.RFC.`3339`.DateTime(formatted)

@@ -14,7 +14,7 @@
     @Suite
     struct `Whole Feed Tests` {
         static func updated() throws -> IETF.RFC.`3339`.DateTime {
-            IETF.RFC.`3339`.DateTime(time: try Calendar.Gregorian.Moment(year: 2026, month: 12, day: 22, hour: 0, minute: 0, second: 0), offset: .utc)
+            try IETF.RFC.`3339`.DateTime(time: try Calendar.Gregorian.Moment(year: 2026, month: 12, day: 22, hour: 0, minute: 0, second: 0), offset: .utc)
         }
 
         static func feed() throws -> IETF.RFC.`4287`.Feed {
