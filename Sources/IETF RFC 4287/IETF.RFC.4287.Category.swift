@@ -1,31 +1,19 @@
 import IETF_RFC_3987
 public import IETF_RFC_5646
+import Product_Macro
 
 extension IETF.RFC.`4287` {
+    @Memberwise
     @frozen public struct Category: Hashable, Codable {
         public let term: String
 
-        public let scheme: IETF.RFC.`3987`.IRI?
+        @Default(nil) public let scheme: IETF.RFC.`3987`.IRI?
 
-        public let label: String?
+        @Default(nil) public let label: String?
 
-        public let base: IETF.RFC.`3987`.IRI?
+        @Default(nil) public let base: IETF.RFC.`3987`.IRI?
 
-        public let lang: IETF.RFC.`5646`.Tag?
-
-        public init(
-            term: String,
-            scheme: IETF.RFC.`3987`.IRI? = nil,
-            label: String? = nil,
-            base: IETF.RFC.`3987`.IRI? = nil,
-            lang: IETF.RFC.`5646`.Tag? = nil
-        ) {
-            self.term = term
-            self.scheme = scheme
-            self.label = label
-            self.base = base
-            self.lang = lang
-        }
+        @Default(nil) public let lang: IETF.RFC.`5646`.Tag?
 
     }
 }

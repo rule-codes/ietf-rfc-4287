@@ -25,6 +25,7 @@ let package = Package(
         .trait(name: "W3CXML", description: "IETF RFC 4287 XML: a feed as a W3C XML element")
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/calendar", branch: "main", traits: ["Gregorian"]),
@@ -43,6 +44,7 @@ let package = Package(
         .target(
             name: "IETF RFC 4287",
             dependencies: [
+                .product(name: "Product Macro", package: "product"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "IETF RFC 2822", package: "ietf-rfc-2822"),
