@@ -2,7 +2,7 @@
     public import IETF_RFC_4287
 
     extension IETF.RFC.`4287` {
-        public struct Report: Hashable {
+        public struct Report: Hashable, Sendable {
             public internal(set) var omissions: [Omission] = []
             public internal(set) var extensions: [Extension] = []
 

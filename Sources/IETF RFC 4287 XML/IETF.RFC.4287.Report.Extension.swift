@@ -3,7 +3,7 @@
     public import W3C_XML
 
     extension IETF.RFC.`4287`.Report {
-        public struct Extension: Hashable {
+        public struct Extension: Hashable, Sendable {
             public let parent: [Step]
             public let element: W3C.XML.Element
         }

@@ -3,7 +3,7 @@
     public import Ordinal
 
     extension IETF.RFC.`4287`.Report {
-        public struct Step: Hashable {
+        public struct Step: Hashable, Sendable {
             public var element: String
             public var position: Ordinal
 
