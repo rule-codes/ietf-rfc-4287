@@ -1,67 +1,37 @@
 import IETF_RFC_3339_Standard_Library_Integration
 import IETF_RFC_3987
 public import IETF_RFC_5646
+import Product_Macro
 
 extension IETF.RFC.`4287` {
+    @Memberwise
     @frozen public struct Source: Hashable, Codable {
-        public let authors: [Author]
+        @Default([]) public let authors: [Author]
 
-        public let categories: [Category]
+        @Default([]) public let categories: [Category]
 
-        public let contributors: [Contributor]
+        @Default([]) public let contributors: [Contributor]
 
-        public let generator: Generator?
+        @Default(nil) public let generator: Generator?
 
-        public let icon: IETF.RFC.`3987`.IRI?
+        @Default(nil) public let icon: IETF.RFC.`3987`.IRI?
 
-        public let id: IETF.RFC.`3987`.IRI?
+        @Default(nil) public let id: IETF.RFC.`3987`.IRI?
 
-        public let links: [Link]
+        @Default([]) public let links: [Link]
 
-        public let logo: IETF.RFC.`3987`.IRI?
+        @Default(nil) public let logo: IETF.RFC.`3987`.IRI?
 
-        public let rights: Rights?
+        @Default(nil) public let rights: Rights?
 
-        public let subtitle: Subtitle?
+        @Default(nil) public let subtitle: Subtitle?
 
-        public let title: Title?
+        @Default(nil) public let title: Title?
 
-        public let updated: IETF.RFC.`3339`.DateTime?
+        @Default(nil) public let updated: IETF.RFC.`3339`.DateTime?
 
-        public let base: IETF.RFC.`3987`.IRI?
+        @Default(nil) public let base: IETF.RFC.`3987`.IRI?
 
-        public let lang: IETF.RFC.`5646`.Tag?
-
-        public init(
-            authors: [Author] = [],
-            categories: [Category] = [],
-            contributors: [Contributor] = [],
-            generator: Generator? = nil,
-            icon: IETF.RFC.`3987`.IRI? = nil,
-            id: IETF.RFC.`3987`.IRI? = nil,
-            links: [Link] = [],
-            logo: IETF.RFC.`3987`.IRI? = nil,
-            rights: Rights? = nil,
-            subtitle: Subtitle? = nil,
-            title: Title? = nil,
-            updated: IETF.RFC.`3339`.DateTime? = nil,
-            base: IETF.RFC.`3987`.IRI? = nil,
-            lang: IETF.RFC.`5646`.Tag? = nil
-        ) {
-            self.authors = authors
-            self.categories = categories
-            self.contributors = contributors
-            self.generator = generator
-            self.icon = icon
-            self.id = id
-            self.links = links
-            self.logo = logo
-            self.rights = rights
-            self.subtitle = subtitle
-            self.title = title
-            self.updated = updated
-            self.base = base
-            self.lang = lang
-        }
+        @Default(nil) public let lang: IETF.RFC.`5646`.Tag?
     }
 }
