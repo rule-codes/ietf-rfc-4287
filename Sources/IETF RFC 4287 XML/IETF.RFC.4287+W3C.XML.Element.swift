@@ -12,7 +12,7 @@
             base: IETF.RFC.`3987`.IRI? = nil,
             report: inout IETF.RFC.`4287`.Report
         ) throws(IETF.RFC.`4287`.Error) {
-            let node = try IETF.RFC.`4287`.Node(root: document.root, scope: .init(), base: base, report: &report)
+            let node = try IETF.RFC.`4287`.Node(root: document.root, scope: IETF.RFC.`4287`.Node.emptyScope, base: base, report: &report)
             switch node.name {
             case "feed": self = .feed(try .init(node, &report))
             case "entry": self = .entry(try .init(node, &report))
@@ -149,7 +149,7 @@
         }
 
         init(_ node: IETF.RFC.`4287`.Node, _ report: inout IETF.RFC.`4287`.Report) throws(IETF.RFC.`4287`.Error) {
-            let parts = node.parts(once: ["email", "name", "uri"], &report)
+            let parts = node.parts(once: IETF.RFC.`4287`.Node.personElements, &report)
             self.init(
                 name: try parts.required("name", &report, IETF.RFC.`4287`.Node.text),
                 uri: parts.optional("uri", &report, IETF.RFC.`4287`.Node.iri),

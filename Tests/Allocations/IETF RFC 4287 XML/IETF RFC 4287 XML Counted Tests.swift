@@ -28,11 +28,113 @@
             )
         }
 
+        static func unknown() -> W3C.XML.Element {
+            W3C.XML.Element(name: W3C.XML.Name(local: "a"))
+        }
+
         @Test
-        func `W3C.XML.Document.init(_:)`() throws {
+        func `W3C.XML.Document.init(_: Feed) allocates the tree it returns`() throws {
             let feed = try Self.feed()
-            Self.record("W3C.XML.Document.init(_:)", expected: 38) {
+            Self.record("W3C.XML.Document.init(_: IETF.RFC.`4287`.Feed)", expected: 38) {
                 do { Benchmark.consume(try W3C.XML.Document(feed)) } catch {}
+            }
+        }
+
+        @Test
+        func `W3C.XML.Document.init(_: Document) allocates the tree it returns`() throws {
+            let document = IETF.RFC.`4287`.Document.feed(try Self.feed())
+            Self.record("W3C.XML.Document.init(_: IETF.RFC.`4287`.Document)", expected: 38) {
+                do { Benchmark.consume(try W3C.XML.Document(document)) } catch {}
+            }
+        }
+
+        @Test
+        func `Document.init(_:base:report:) allocates the path of the element it rejects`() {
+            let document = W3C.XML.Document(root: Self.unknown())
+            var report = IETF.RFC.`4287`.Report()
+            Self.record("IETF.RFC.`4287`.Document.init(_:base:report:)", expected: 1) {
+                do { Benchmark.consume(try IETF.RFC.`4287`.Document(document, report: &report)) } catch {}
+            }
+        }
+
+        @Test
+        func `Category.init(_:base:report:) allocates the path of the element it rejects`() {
+            let element = Self.unknown()
+            var report = IETF.RFC.`4287`.Report()
+            Self.record("IETF.RFC.`4287`.Category.init(_:base:report:)", expected: 1) {
+                do { Benchmark.consume(try IETF.RFC.`4287`.Category(element, report: &report)) } catch {}
+            }
+        }
+
+        @Test
+        func `Content.init(_:base:report:) allocates the path of the element it rejects`() {
+            let element = Self.unknown()
+            var report = IETF.RFC.`4287`.Report()
+            Self.record("IETF.RFC.`4287`.Content.init(_:base:report:)", expected: 1) {
+                do { Benchmark.consume(try IETF.RFC.`4287`.Content(element, report: &report)) } catch {}
+            }
+        }
+
+        @Test
+        func `Entry.init(_:base:report:) allocates the path of the element it rejects`() {
+            let element = Self.unknown()
+            var report = IETF.RFC.`4287`.Report()
+            Self.record("IETF.RFC.`4287`.Entry.init(_:base:report:)", expected: 1) {
+                do { Benchmark.consume(try IETF.RFC.`4287`.Entry(element, report: &report)) } catch {}
+            }
+        }
+
+        @Test
+        func `Feed.init(_:base:report:) allocates the path of the element it rejects`() {
+            let element = Self.unknown()
+            var report = IETF.RFC.`4287`.Report()
+            Self.record("IETF.RFC.`4287`.Feed.init(_:base:report:)", expected: 1) {
+                do { Benchmark.consume(try IETF.RFC.`4287`.Feed(element, report: &report)) } catch {}
+            }
+        }
+
+        @Test
+        func `Generator.init(_:base:report:) allocates the path of the element it rejects`() {
+            let element = Self.unknown()
+            var report = IETF.RFC.`4287`.Report()
+            Self.record("IETF.RFC.`4287`.Generator.init(_:base:report:)", expected: 1) {
+                do { Benchmark.consume(try IETF.RFC.`4287`.Generator(element, report: &report)) } catch {}
+            }
+        }
+
+        @Test
+        func `Link.init(_:base:report:) allocates the path of the element it rejects`() {
+            let element = Self.unknown()
+            var report = IETF.RFC.`4287`.Report()
+            Self.record("IETF.RFC.`4287`.Link.init(_:base:report:)", expected: 1) {
+                do { Benchmark.consume(try IETF.RFC.`4287`.Link(element, report: &report)) } catch {}
+            }
+        }
+
+        @Test
+        func `Person.init(_:base:report:) allocates the path of the element it rejects`() {
+            let element = Self.unknown()
+            var report = IETF.RFC.`4287`.Report()
+            Self.record("IETF.RFC.`4287`.Person.init(_:base:report:)", expected: 1) {
+                do { Benchmark.consume(try IETF.RFC.`4287`.Person(element, report: &report)) } catch {}
+            }
+        }
+
+        @Test
+        func `Source.init(_:base:report:) allocates the path of the element it rejects`() {
+            let element = Self.unknown()
+            var report = IETF.RFC.`4287`.Report()
+            Self.record("IETF.RFC.`4287`.Source.init(_:base:report:)", expected: 1) {
+                do { Benchmark.consume(try IETF.RFC.`4287`.Source(element, report: &report)) } catch {}
+            }
+        }
+
+        @Test
+        func `Text.init(_:base:report:) allocates the path of the element it rejects`() {
+            let element = Self.unknown()
+            var report = IETF.RFC.`4287`.Report()
+            Self.record("IETF.RFC.`4287`.Text.init(_:base:report:)", expected: 1) {
+                do { Benchmark.consume(try IETF.RFC.`4287`.Text(element, report: &report)) } catch {}
             }
         }
 

@@ -48,11 +48,14 @@
 
     extension IETF.RFC.`4287`.Node {
         static let namespace = "http://www.w3.org/2005/Atom"
+        static let atomScope = W3C.XML.Namespace.Scope([.init(uri: "http://www.w3.org/2005/Atom")])
+        static let emptyScope = W3C.XML.Namespace.Scope()
+        static let personElements: Set<String> = ["email", "name", "uri"]
 
         init(
             root element: W3C.XML.Element,
             named name: String? = nil,
-            scope: W3C.XML.Namespace.Scope = .init([.init(uri: "http://www.w3.org/2005/Atom")]),
+            scope: W3C.XML.Namespace.Scope = Self.atomScope,
             base: IETF.RFC.`3987`.IRI?,
             report: inout IETF.RFC.`4287`.Report
         ) throws(IETF.RFC.`4287`.Error) {
