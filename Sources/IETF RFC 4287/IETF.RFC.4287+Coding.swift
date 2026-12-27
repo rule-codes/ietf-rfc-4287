@@ -1,14 +1,14 @@
 extension DecodingError {
 
     static func typed<Value>(
-        at path: [any CodingKey],
+        at path: @autoclosure () -> [any CodingKey],
         _ read: () throws -> Value
     ) throws(DecodingError) -> Value {
         do {
             return try read()
         } catch {
             throw error as? DecodingError
-                ?? .dataCorrupted(Context(codingPath: path, debugDescription: "\(error)", underlyingError: error))
+                ?? .dataCorrupted(Context(codingPath: path(), debugDescription: "\(error)", underlyingError: error))
         }
     }
 }
@@ -17,14 +17,14 @@ extension EncodingError {
 
     static func typed(
         _ value: some Any,
-        at path: [any CodingKey],
+        at path: @autoclosure () -> [any CodingKey],
         _ write: () throws -> Void
     ) throws(EncodingError) {
         do {
             try write()
         } catch {
             throw error as? EncodingError
-                ?? .invalidValue(value, Context(codingPath: path, debugDescription: "\(error)", underlyingError: error))
+                ?? .invalidValue(value, Context(codingPath: path(), debugDescription: "\(error)", underlyingError: error))
         }
     }
 }
