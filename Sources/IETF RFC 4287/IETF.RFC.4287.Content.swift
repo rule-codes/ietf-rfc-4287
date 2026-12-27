@@ -78,20 +78,8 @@ extension IETF.RFC.`4287`.Content.Kind {
     }
 
     public init(from decoder: any Decoder) throws(DecodingError) {
-        do {
-            let container = try decoder.singleValueContainer()
-            let string = try container.decode(String.self)
-            self.init(stringValue: string)
-        } catch let error as DecodingError {
-            throw error
-        } catch {
-            throw DecodingError.dataCorrupted(
-                DecodingError.Context(
-                    codingPath: decoder.codingPath,
-                    debugDescription: "\(error)",
-                    underlyingError: error
-                )
-            )
+        self = try DecodingError.typed(at: decoder.codingPath) {
+            Self(stringValue: try decoder.singleValueContainer().decode(String.self))
         }
     }
 }
@@ -107,20 +95,9 @@ extension IETF.RFC.`4287`.Content.Kind {
     }
 
     public func encode(to encoder: any Encoder) throws(EncodingError) {
-        do {
+        try EncodingError.typed(self, at: encoder.codingPath) {
             var container = encoder.singleValueContainer()
             try container.encode(stringValue)
-        } catch let error as EncodingError {
-            throw error
-        } catch {
-            throw EncodingError.invalidValue(
-                self,
-                EncodingError.Context(
-                    codingPath: encoder.codingPath,
-                    debugDescription: "\(error)",
-                    underlyingError: error
-                )
-            )
         }
     }
 }

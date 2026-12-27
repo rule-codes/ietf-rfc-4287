@@ -165,7 +165,7 @@
     extension String {
         var trimmed: String {
             var rest = drop(while: \.isWhitespace)
-            while rest.last?.isWhitespace == true { rest.removeLast() }
+            while rest.last?.isWhitespace == true { rest = rest.dropLast() }
             return String(rest)
         }
     }

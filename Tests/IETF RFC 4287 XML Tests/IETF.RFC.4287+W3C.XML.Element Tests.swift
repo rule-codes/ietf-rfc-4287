@@ -371,4 +371,29 @@
             #expect(report.extensions.first { $0.element.name.local == "d" }?.parent == [.init("feed"), .init("entry"), .init("link", position: 1)])
         }
     }
+
+    extension `IETF.RFC.4287+W3C.XML.Element Tests` {
+        @Test
+        func `XHTML that is empty, or has text beside its one div, is read and written back the same`() throws {
+            var report = IETF.RFC.`4287`.Report()
+            for value in ["", "a <div>b</div>", " <div>b</div>"] {
+                let text = IETF.RFC.`4287`.Text(value, type: .xhtml)
+                let element = try W3C.XML.Element(atom: "title", text)
+                let read = try IETF.RFC.`4287`.Text(element, report: &report)
+                #expect(try W3C.XML.Element(atom: "title", read) == element)
+            }
+            #expect(try IETF.RFC.`4287`.Text(W3C.XML.Element(atom: "title", .init("a <div>b</div>", type: .xhtml)), report: &report).value == "a <div>b</div>")
+            #expect(report == IETF.RFC.`4287`.Report())
+        }
+
+        @Test
+        func `white space around an address or a time is not part of it`() throws {
+            var report = IETF.RFC.`4287`.Report()
+            let text = Self.wrapped("<icon>\n http://a.example/i \n</icon>").replacing("<id>urn:f</id>", with: "<id> urn:f\t\n</id>")
+            let feed = try Self.feed(text, &report)
+            #expect(feed.icon == "http://a.example/i")
+            #expect(feed.id == "urn:f")
+            #expect(report == IETF.RFC.`4287`.Report())
+        }
+    }
 #endif
