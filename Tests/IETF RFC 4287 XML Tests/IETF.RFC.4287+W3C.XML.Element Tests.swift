@@ -396,4 +396,21 @@
             #expect(report == IETF.RFC.`4287`.Report())
         }
     }
+
+    extension `IETF.RFC.4287+W3C.XML.Element Tests` {
+        @Test(arguments: [("application/xml", true), ("image/svg+xml", true), ("text/csv", false)])
+        func `markup is written as elements for a media type of XML alone`(_ name: String, _ isXML: Bool) throws {
+            var report = IETF.RFC.`4287`.Report()
+            let markup = #"<a xmlns="urn:a"><b/></a>"#
+            let content = IETF.RFC.`4287`.Content(value: markup, type: .media(try .init(name)))
+            let element = try W3C.XML.Element(content)
+            #expect(element.children.map(\.name.local) == (isXML ? ["a"] : []))
+            #expect(element.textContent == (isXML ? "" : markup))
+            #expect(try IETF.RFC.`4287`.Content(element, report: &report) == content)
+
+            let plain = IETF.RFC.`4287`.Content(value: "a < b", type: content.type)
+            #expect(try W3C.XML.Element(plain).textContent == "a < b")
+            #expect(report == IETF.RFC.`4287`.Report())
+        }
+    }
 #endif
