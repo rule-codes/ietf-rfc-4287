@@ -12,40 +12,40 @@ extension IETF.RFC.`4287`.Person: Codable {
     }
 
     public init(from decoder: any Decoder) throws(DecodingError) {
-        self = try DecodingError.typed(at: decoder.codingPath) { try Self(untyped: decoder) }
-    }
+        self = try DecodingError.typed(at: decoder.codingPath) {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            let name = try container.decode(String.self, forKey: .name)
+            let uri: IETF.RFC.`3987`.IRI? =
+                if let uriString: String = try container.optional(.uri) {
+                    try IETF.RFC.`3987`.IRI(uriString)
+                } else {
+                    nil
+                }
 
-    private init(untyped decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        name = try container.decode(String.self, forKey: .name)
-        uri =
-            if let uriString: String = try container.optional(.uri) {
-                try IETF.RFC.`3987`.IRI(uriString)
+            let email: IETF.RFC.`2822`.AddrSpec?
+            if let emailString: String = try container.optional(.email) {
+                do throws(IETF.RFC.`2822`.AddrSpec.Error) {
+                    email = try IETF.RFC.`2822`.AddrSpec(ascii: emailString.utf8.map { Byte($0) })
+                } catch {
+                    throw DecodingError.dataCorruptedError(
+                        forKey: .email,
+                        in: container,
+                        debugDescription: "Invalid email format: \(emailString)"
+                    )
+                }
             } else {
-                nil
+                email = nil
             }
 
-        if let emailString: String = try container.optional(.email) {
-            do throws(IETF.RFC.`2822`.AddrSpec.Error) {
-                email = try IETF.RFC.`2822`.AddrSpec(ascii: emailString.utf8.map { Byte($0) })
-            } catch {
-                throw DecodingError.dataCorruptedError(
-                    forKey: .email,
-                    in: container,
-                    debugDescription: "Invalid email format: \(emailString)"
-                )
-            }
-        } else {
-            email = nil
+            let base: IETF.RFC.`3987`.IRI? =
+                if let baseString: String = try container.optional(.base) {
+                    try IETF.RFC.`3987`.IRI(baseString)
+                } else {
+                    nil
+                }
+            let lang = try container.decodeIfPresent(IETF.RFC.`5646`.Tag.self, forKey: .lang)
+            return Self(name: name, uri: uri, email: email, base: base, lang: lang)
         }
-
-        base =
-            if let baseString: String = try container.optional(.base) {
-                try IETF.RFC.`3987`.IRI(baseString)
-            } else {
-                nil
-            }
-        lang = try container.decodeIfPresent(IETF.RFC.`5646`.Tag.self, forKey: .lang)
     }
 
     public func encode(to encoder: any Encoder) throws(EncodingError) {

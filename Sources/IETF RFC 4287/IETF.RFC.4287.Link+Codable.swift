@@ -15,21 +15,19 @@ extension IETF.RFC.`4287`.Link: Codable {
     }
 
     public init(from decoder: any Decoder) throws(DecodingError) {
-        self = try DecodingError.typed(at: decoder.codingPath) { try Self(untyped: decoder) }
-    }
-
-    private init(untyped decoder: any Decoder) throws {
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.init(
-            href: try container.decode(IETF.RFC.`3987`.IRI.self, forKey: .href),
-            rel: try container.optional(.rel),
-            type: try container.optional(.type),
-            hreflang: try container.optional(.hreflang),
-            title: try container.optional(.title),
-            length: try container.optional(.length).map { (length: UInt) in Cardinal(length) },
-            base: try container.optional(.base),
-            lang: try container.decodeIfPresent(IETF.RFC.`5646`.Tag.self, forKey: .lang)
-        )
+        self = try DecodingError.typed(at: decoder.codingPath) {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            return Self(
+                href: try container.decode(IETF.RFC.`3987`.IRI.self, forKey: .href),
+                rel: try container.optional(.rel),
+                type: try container.optional(.type),
+                hreflang: try container.optional(.hreflang),
+                title: try container.optional(.title),
+                length: try container.optional(.length).map { (length: UInt) in Cardinal(length) },
+                base: try container.optional(.base),
+                lang: try container.decodeIfPresent(IETF.RFC.`5646`.Tag.self, forKey: .lang)
+            )
+        }
     }
 
     public func encode(to encoder: any Encoder) throws(EncodingError) {
