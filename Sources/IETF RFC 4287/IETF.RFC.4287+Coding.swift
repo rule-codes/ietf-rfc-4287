@@ -1,10 +1,10 @@
 extension DecodingError {
 
-    static func typed<Value>(
+    static func typed<Value, Failure: Swift.Error>(
         at path: @autoclosure () -> [any CodingKey],
-        _ read: () throws -> Value
+        read: () throws(Failure) -> Value
     ) throws(DecodingError) -> Value {
-        do {
+        do throws(Failure) {
             return try read()
         } catch {
             throw error as? DecodingError
@@ -15,31 +15,16 @@ extension DecodingError {
 
 extension EncodingError {
 
-    static func typed(
+    static func typed<Failure: Swift.Error>(
         _ value: some Any,
         at path: @autoclosure () -> [any CodingKey],
-        _ write: () throws -> Void
+        write: () throws(Failure) -> Void
     ) throws(EncodingError) {
-        do {
+        do throws(Failure) {
             try write()
         } catch {
             throw error as? EncodingError
                 ?? .invalidValue(value, Context(codingPath: path(), debugDescription: "\(error)", underlyingError: error))
         }
-    }
-}
-
-extension KeyedDecodingContainer {
-
-    func optional<Value: Decodable>(_ key: Key) throws -> Value? {
-        try decodeIfPresent(Value.self, forKey: key)
-    }
-}
-
-extension KeyedEncodingContainer {
-
-    mutating func encode(optional value: (some Encodable)?, forKey key: Key) throws {
-        guard let value else { return }
-        try encode(value, forKey: key)
     }
 }

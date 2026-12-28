@@ -16,14 +16,14 @@ extension IETF.RFC.`4287`.Person: Codable {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             let name = try container.decode(String.self, forKey: .name)
             let uri: IETF.RFC.`3987`.IRI? =
-                if let uriString: String = try container.optional(.uri) {
+                if let uriString = try container.decodeIfPresent(String.self, forKey: .uri) {
                     try IETF.RFC.`3987`.IRI(uriString)
                 } else {
                     nil
                 }
 
             let email: IETF.RFC.`2822`.AddrSpec?
-            if let emailString: String = try container.optional(.email) {
+            if let emailString = try container.decodeIfPresent(String.self, forKey: .email) {
                 do throws(IETF.RFC.`2822`.AddrSpec.Error) {
                     email = try IETF.RFC.`2822`.AddrSpec(ascii: emailString.utf8.map { Byte($0) })
                 } catch {
@@ -38,7 +38,7 @@ extension IETF.RFC.`4287`.Person: Codable {
             }
 
             let base: IETF.RFC.`3987`.IRI? =
-                if let baseString: String = try container.optional(.base) {
+                if let baseString = try container.decodeIfPresent(String.self, forKey: .base) {
                     try IETF.RFC.`3987`.IRI(baseString)
                 } else {
                     nil
@@ -52,13 +52,13 @@ extension IETF.RFC.`4287`.Person: Codable {
         try EncodingError.typed(self, at: encoder.codingPath) {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(name, forKey: .name)
-            try container.encode(optional: uri?.value, forKey: .uri)
+            try container.encodeIfPresent(uri?.value, forKey: .uri)
 
             if let email {
                 try container.encode(email.description, forKey: .email)
             }
-            try container.encode(optional: base?.value, forKey: .base)
-            try container.encode(optional: lang, forKey: .lang)
+            try container.encodeIfPresent(base?.value, forKey: .base)
+            try container.encodeIfPresent(lang, forKey: .lang)
         }
     }
 }
