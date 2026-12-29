@@ -8,7 +8,9 @@
         static let xhtml = "http://www.w3.org/1999/xhtml"
 
         var markup: String {
-            String(markup: element.content.map { $0.mapped { $0.detached(from: scope) } })
+            get throws(IETF.RFC.`4287`.Error) {
+                try String(markup: element.content.map { $0.mapped { $0.detached(from: scope) } })
+            }
         }
 
         func division(_ report: inout IETF.RFC.`4287`.Report) throws(IETF.RFC.`4287`.Error) -> String {
@@ -18,12 +20,15 @@
             }
             guard let division = divisions.first, element.children.count == 1 else { throw .missingRequiredElement("\(name)/div") }
             let inner = scope.entering(division)
-            let prefixes = inner.entering(.init(name: "", namespaces: [.init(uri: nil)]))
-            let content = division.content.map { item in
-                item.mapped { $0.unprefixed(in: inner, within: Self.xhtml).detached(from: prefixes) }
+            let prefixes = inner.entering(.init(name: "a", namespaces: [.init(uri: nil)]))
+            let content = try division.content.map { item throws(IETF.RFC.`4287`.Error) in
+                try item.mapped { element throws(IETF.RFC.`4287`.Error) in
+                    try element.unprefixed(in: inner, within: Self.xhtml).detached(from: prefixes)
+                }
             }
             let isWrapped = W3C.XML.Element(name: "div", content: content).onlyDivision != nil
-            return isWrapped ? "<div>\(String(markup: content))</div>" : String(markup: content)
+            let markup = try String(markup: content)
+            return isWrapped ? "<div>\(markup)</div>" : markup
         }
     }
 
@@ -33,31 +38,49 @@
             return content.allSatisfy { $0.element != nil || $0.text?.allSatisfy(\.isWhitespace) == true } ? only : nil
         }
 
-        fileprivate func unprefixed(in scope: W3C.XML.Namespace.Scope, within outer: String?) -> Self {
+        fileprivate func unprefixed(
+            in scope: W3C.XML.Namespace.Scope,
+            within outer: String?
+        ) throws(IETF.RFC.`4287`.Error) -> Self {
             let inner = scope.entering(self)
             let uri = inner.namespace(prefix: name.prefix)
             var element = self
             var current = outer
-            if uri?.value == IETF.RFC.`4287`.Node.xhtml { element.name.prefix = nil }
+            if uri?.value == IETF.RFC.`4287`.Node.xhtml, element.name.prefix != nil {
+                do throws(W3C.XML.Name.Error) {
+                    element.name = try W3C.XML.Name(element.name.local)
+                } catch {
+                    throw .invalidXML(error.description)
+                }
+            }
             element.namespaces.removeAll { $0.prefix == nil }
             if element.name.prefix == nil, uri?.value != outer {
                 element.namespaces.append(W3C.XML.Namespace(uri: uri))
                 current = uri?.value
             }
-            element.content = content.map { item in item.mapped { $0.unprefixed(in: inner, within: current) } }
+            element.content = try content.map { item throws(IETF.RFC.`4287`.Error) in
+                try item.mapped { child throws(IETF.RFC.`4287`.Error) in try child.unprefixed(in: inner, within: current) }
+            }
             return element
         }
     }
 
     extension W3C.XML.Content {
-        fileprivate func mapped(_ transform: (W3C.XML.Element) -> W3C.XML.Element) -> Self {
-            if case .element(let element) = self { .element(transform(element)) } else { self }
+        fileprivate func mapped<Failure: Swift::Error>(
+            _ transform: (W3C.XML.Element) throws(Failure) -> W3C.XML.Element
+        ) throws(Failure) -> Self {
+            if case .element(let element) = self { .element(try transform(element)) } else { self }
         }
     }
 
     extension String {
-        fileprivate init(markup content: [W3C.XML.Content]) {
-            let whole = String(decoding: W3C.XML.Element(name: "a", content: content).encode(), as: UTF8.self)
+        fileprivate init(markup content: [W3C.XML.Content]) throws(IETF.RFC.`4287`.Error) {
+            let whole: String
+            do throws(W3C.XML.Encode.Error) {
+                whole = String(decoding: try W3C.XML.Element(name: "a", content: content).encode(), as: UTF8.self)
+            } catch {
+                throw .invalidXML(error.description)
+            }
             self = content.isEmpty ? "" : String(whole.dropFirst("<a>".count).dropLast("</a>".count))
         }
     }

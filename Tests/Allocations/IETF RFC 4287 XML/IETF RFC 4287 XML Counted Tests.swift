@@ -29,7 +29,7 @@
         }
 
         static func unknown() -> W3C.XML.Element {
-            W3C.XML.Element(name: W3C.XML.Name(local: "a"))
+            W3C.XML.Element(name: "a")
         }
 
         @Test
@@ -163,17 +163,17 @@
         }
 
         @Test
-        func `W3C.XML.Element.init(atom: String, _: IETF.RFC.4287.Person)`() {
+        func `W3C.XML.Element.init(atom: W3C.XML.Name, _: IETF.RFC.4287.Person)`() {
             let person: IETF.RFC.`4287`.Person = "A"
-            Self.record("W3C.XML.Element.init(atom: String, _: IETF.RFC.`4287`.Person)", expected: 2) {
+            Self.record("W3C.XML.Element.init(atom: W3C.XML.Name, _: IETF.RFC.`4287`.Person)", expected: 2) {
                 Benchmark.consume(W3C.XML.Element(atom: "author", person))
             }
         }
 
         @Test
-        func `W3C.XML.Element.init(atom: String, _: IETF.RFC.4287.Text)`() {
+        func `W3C.XML.Element.init(atom: W3C.XML.Name, _: IETF.RFC.4287.Text)`() {
             let text = IETF.RFC.`4287`.Text("T", type: .text)
-            Self.record("W3C.XML.Element.init(atom: String, _: IETF.RFC.`4287`.Text)", expected: 2) {
+            Self.record("W3C.XML.Element.init(atom: W3C.XML.Name, _: IETF.RFC.`4287`.Text)", expected: 2) {
                 do { Benchmark.consume(try W3C.XML.Element(atom: "title", text)) } catch {}
             }
         }

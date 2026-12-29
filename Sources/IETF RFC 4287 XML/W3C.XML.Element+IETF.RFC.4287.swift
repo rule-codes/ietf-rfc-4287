@@ -94,7 +94,7 @@
             self.init(name: "source", attributes: attributes, content: content)
         }
 
-        public init(atom name: String, _ person: IETF.RFC.`4287`.Person) {
+        public init(atom name: W3C.XML.Name, _ person: IETF.RFC.`4287`.Person) {
             var content: [W3C.XML.Content] = [.element(W3C.XML.Element(atom: "name", person.name))]
             if let uri = person.uri { content.append(.element(W3C.XML.Element(atom: "uri", uri.description))) }
             if let email = person.email { content.append(.element(W3C.XML.Element(atom: "email", email.description))) }
@@ -103,7 +103,7 @@
             self.init(name: name, attributes: attributes, content: content)
         }
 
-        public init(atom name: String, _ text: IETF.RFC.`4287`.Text) throws(W3C.XML.Parse.Error) {
+        public init(atom name: W3C.XML.Name, _ text: IETF.RFC.`4287`.Text) throws(W3C.XML.Parse.Error) {
             var attributes = [W3C.XML.Attribute(name: "type", value: text.type.rawValue)]
             W3C.XML.Attribute.common(base: text.base, lang: text.lang, into: &attributes)
             self.init(
@@ -164,7 +164,7 @@
             self.init(name: "generator", attributes: attributes, content: [.text(generator.value)])
         }
 
-        init(atom name: String, _ text: String) {
+        init(atom name: W3C.XML.Name, _ text: String) {
             self.init(name: name, content: [.text(text)])
         }
 
@@ -178,8 +178,8 @@
 
     extension W3C.XML.Attribute {
         static func common(base: IETF.RFC.`3987`.IRI?, lang: IETF.RFC.`5646`.Tag?, into attributes: inout [Self]) {
-            if let base { attributes.append(W3C.XML.Attribute(name: W3C.XML.Name(local: "base", prefix: "xml"), value: base.description)) }
-            if let lang { attributes.append(W3C.XML.Attribute(name: W3C.XML.Name(local: "lang", prefix: "xml"), value: lang.description)) }
+            if let base { attributes.append(W3C.XML.Attribute(name: "xml:base", value: base.description)) }
+            if let lang { attributes.append(W3C.XML.Attribute(name: "xml:lang", value: lang.description)) }
         }
     }
 #endif

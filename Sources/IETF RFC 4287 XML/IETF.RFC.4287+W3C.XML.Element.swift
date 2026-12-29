@@ -278,7 +278,7 @@
             let value: String =
                 switch type {
                 case .xhtml: try node.division(&report)
-                case .media(let media) where media.isXML && !node.element.children.isEmpty: node.markup
+                case .media(let media) where media.isXML && !node.element.children.isEmpty: try node.markup
                 case .text, .html, .media: node.text(&report)
                 }
             self.init(value: value, type: type, base: node.base, lang: node.lang)
