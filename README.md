@@ -1,16 +1,26 @@
 # ietf-rfc-4287
 
+An independent implementation of IETF RFC 4287. Not affiliated with, endorsed by or certified by the IETF.
+
 Use this package when you need to model an Atom feed (RFC 4287) as values and have its structural rules checked when you build it.
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
 - `.package(url: "https://github.com/rule-codes/ietf-rfc-4287", branch: "main")`
 - `.product(name: "IETF RFC 4287", package: "ietf-rfc-4287")`
 - `.product(name: "IETF RFC 4287 XML", package: "ietf-rfc-4287")`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
