@@ -12,7 +12,7 @@ extension IETF.RFC.`4287`.Person: Codable {
     }
 
     public init(from decoder: any Decoder) throws(DecodingError) {
-        self = try DecodingError.typed(at: decoder.codingPath) {
+        self = try DecodingError.typed(at: decoder) {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             let name = try container.decode(String.self, forKey: .name)
             let uri: IETF.RFC.`3987`.IRI? =
@@ -49,7 +49,7 @@ extension IETF.RFC.`4287`.Person: Codable {
     }
 
     public func encode(to encoder: any Encoder) throws(EncodingError) {
-        try EncodingError.typed(self, at: encoder.codingPath) {
+        try EncodingError.typed(self, at: encoder) {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(name, forKey: .name)
             try container.encodeIfPresent(uri?.value, forKey: .uri)

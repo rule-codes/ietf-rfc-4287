@@ -41,13 +41,13 @@ extension IETF.RFC.`4287`.Link.Relation {
 
 extension IETF.RFC.`4287`.Link.Relation: Codable {
     public init(from decoder: any Decoder) throws(DecodingError) {
-        self = try DecodingError.typed(at: decoder.codingPath) {
+        self = try DecodingError.typed(at: decoder) {
             Self(try decoder.singleValueContainer().decode(String.self))
         }
     }
 
     public func encode(to encoder: any Encoder) throws(EncodingError) {
-        try EncodingError.typed(self, at: encoder.codingPath) {
+        try EncodingError.typed(self, at: encoder) {
             var container = encoder.singleValueContainer()
             try container.encode(value)
         }

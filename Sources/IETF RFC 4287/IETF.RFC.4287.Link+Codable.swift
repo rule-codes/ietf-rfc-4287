@@ -15,7 +15,7 @@ extension IETF.RFC.`4287`.Link: Codable {
     }
 
     public init(from decoder: any Decoder) throws(DecodingError) {
-        self = try DecodingError.typed(at: decoder.codingPath) {
+        self = try DecodingError.typed(at: decoder) {
             let container = try decoder.container(keyedBy: CodingKeys.self)
             return Self(
                 href: try container.decode(IETF.RFC.`3987`.IRI.self, forKey: .href),
@@ -31,7 +31,7 @@ extension IETF.RFC.`4287`.Link: Codable {
     }
 
     public func encode(to encoder: any Encoder) throws(EncodingError) {
-        try EncodingError.typed(self, at: encoder.codingPath) {
+        try EncodingError.typed(self, at: encoder) {
             var container = encoder.container(keyedBy: CodingKeys.self)
             try container.encode(href, forKey: .href)
             try container.encodeIfPresent(rel, forKey: .rel)

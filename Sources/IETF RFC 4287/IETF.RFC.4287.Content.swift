@@ -78,7 +78,7 @@ extension IETF.RFC.`4287`.Content.Kind {
     }
 
     public init(from decoder: any Decoder) throws(DecodingError) {
-        self = try DecodingError.typed(at: decoder.codingPath) {
+        self = try DecodingError.typed(at: decoder) {
             Self(stringValue: try decoder.singleValueContainer().decode(String.self))
         }
     }
@@ -95,7 +95,7 @@ extension IETF.RFC.`4287`.Content.Kind {
     }
 
     public func encode(to encoder: any Encoder) throws(EncodingError) {
-        try EncodingError.typed(self, at: encoder.codingPath) {
+        try EncodingError.typed(self, at: encoder) {
             var container = encoder.singleValueContainer()
             try container.encode(stringValue)
         }

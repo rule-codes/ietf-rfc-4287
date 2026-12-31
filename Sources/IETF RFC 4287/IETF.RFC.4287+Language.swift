@@ -3,7 +3,7 @@ import IETF_RFC_5646
 extension KeyedDecodingContainer {
 
     func decodeIfPresent(_ type: IETF.RFC.`5646`.Tag.Type, forKey key: Key) throws(DecodingError) -> IETF.RFC.`5646`.Tag? {
-        let text: String? = try DecodingError.typed(at: codingPath + [key]) { try decodeIfPresent(String.self, forKey: key) }
+        let text: String? = try DecodingError.typed(in: self, forKey: key) { try decodeIfPresent(String.self, forKey: key) }
         guard let text else { return nil }
         do throws(IETF.RFC.`5646`.Error) {
             return try IETF.RFC.`5646`.Tag(text)

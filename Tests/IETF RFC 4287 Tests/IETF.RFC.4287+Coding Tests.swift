@@ -18,40 +18,77 @@ struct `IETF.RFC.4287+Coding Tests` {
         return String(decoding: try encoder.encode(value), as: UTF8.self)
     }
 
-    @Test
-    func `an error of another kind becomes a coding error that holds it and its place`() throws {
-        let path = [IETF.RFC.`4287`.Link.CodingKeys.href]
-        let decoding = #expect(throws: DecodingError.self) {
-            try DecodingError.typed(at: path) { throw Failure() }
+    private struct Unread: Decodable {
+        init(from decoder: any Decoder) {
+            let decoding = #expect(throws: DecodingError.self) {
+                try DecodingError.typed(at: decoder) { throw Failure() }
+            }
+            guard case .dataCorrupted(let context) = decoding else {
+                Issue.record("Another error: \(String(describing: decoding))")
+                return
+            }
+            #expect(context.codingPath.map(\.stringValue) == ["href"])
+            #expect(context.underlyingError is Failure)
         }
-        guard case .dataCorrupted(let context) = decoding else { return #expect(Bool(false)) }
-        #expect(context.codingPath.map(\.stringValue) == ["href"])
-        #expect(context.underlyingError is Failure)
+    }
 
-        let encoding = #expect(throws: EncodingError.self) {
-            try EncodingError.typed(7, at: path) { throw Failure() }
+    private struct Missing: Decodable {
+        init(from decoder: any Decoder) {
+            let context = DecodingError.Context(codingPath: [], debugDescription: "gone")
+            let decoding = #expect(throws: DecodingError.self) {
+                try DecodingError.typed(at: decoder) { throw DecodingError.valueNotFound(Int.self, context) }
+            }
+            guard case .valueNotFound = decoding else {
+                Issue.record("Another error: \(String(describing: decoding))")
+                return
+            }
         }
-        guard case .invalidValue(let value, let context) = encoding else { return #expect(Bool(false)) }
-        #expect(value as? Int == 7)
-        #expect(context.codingPath.map(\.stringValue) == ["href"])
-        #expect(context.underlyingError is Failure)
+    }
+
+    private struct Visit: Encodable {
+        let body: (any Encoder) -> Void
+
+        func encode(to encoder: any Encoder) {
+            body(encoder)
+        }
     }
 
     @Test
-    func `a coding error stays as it is`() {
-        let context = DecodingError.Context(codingPath: [], debugDescription: "gone")
-        let decoding = #expect(throws: DecodingError.self) {
-            try DecodingError.typed(at: []) { throw DecodingError.valueNotFound(Int.self, context) }
-        }
-        guard case .valueNotFound = decoding else { return #expect(Bool(false)) }
-
-        let encoding = #expect(throws: EncodingError.self) {
-            try EncodingError.typed(1, at: []) {
-                throw EncodingError.invalidValue(2, .init(codingPath: [], debugDescription: "two"))
+    func `an error of another kind becomes a coding error that holds it and its place`() throws {
+        _ = try Self.decode(#"{"href":1}"#, as: [String: Unread].self)
+        _ = try Self.encode([
+            "href": Visit { encoder in
+                let encoding = #expect(throws: EncodingError.self) {
+                    try EncodingError.typed(7, at: encoder) { throw Failure() }
+                }
+                guard case .invalidValue(let value, let context) = encoding else {
+                    Issue.record("Another error: \(String(describing: encoding))")
+                    return
+                }
+                #expect(value as? Int == 7)
+                #expect(context.codingPath.map(\.stringValue) == ["href"])
+                #expect(context.underlyingError is Failure)
             }
-        }
-        guard case .invalidValue(let value, _) = encoding else { return #expect(Bool(false)) }
-        #expect(value as? Int == 2)
+        ])
+    }
+
+    @Test
+    func `a coding error stays as it is`() throws {
+        _ = try Self.decode("[1]", as: [Missing].self)
+        _ = try Self.encode([
+            Visit { encoder in
+                let encoding = #expect(throws: EncodingError.self) {
+                    try EncodingError.typed(1, at: encoder) {
+                        throw EncodingError.invalidValue(2, .init(codingPath: [], debugDescription: "two"))
+                    }
+                }
+                guard case .invalidValue(let value, _) = encoding else {
+                    Issue.record("Another error: \(String(describing: encoding))")
+                    return
+                }
+                #expect(value as? Int == 2)
+            }
+        ])
     }
 
     @Test(
