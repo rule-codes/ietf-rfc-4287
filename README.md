@@ -8,6 +8,8 @@ Class: standard.
 
 Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
+Only this package's own tests cover it: no public test program and no public test data does.
+
 ## Install
 
 - `.package(url: "https://github.com/rule-codes/ietf-rfc-4287", branch: "main")`
@@ -74,3 +76,7 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 - `IETF.RFC.4287.Report.Extension` (struct)
 - `IETF.RFC.4287.Report.Omission` (struct)
 - `IETF.RFC.4287.Report.Step` (struct)
+
+## Later documents
+
+- Follows RFC 8288: Appendix A.2 describes how Atom links map to Web Linking, with relation types compared case-sensitively and registered ones in registered form; this package already compares them exactly.
